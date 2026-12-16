@@ -4,12 +4,15 @@
 
 *Home background — [Carina Nebula Complex, NASA, STScI and Caltech/IPAC](packs/roman-daily/IMAGE_CREDITS.md).*
 
-**Local review build · 2.0.0-review.4**
+**[Download Asterism for Kobo 2.0.0 Preview 4](https://github.com/Fisicas/kobo-asterism/releases/tag/v2.0.0-review.4)**
+
+Start with the reader ZIP and the [paired Aleph plugin](https://github.com/Fisicas/aleph.koplugin/tree/ccf078b6476762a6cbc07a8815b6a11c080a52ef) from the release. The Windows cache builder and the Roman image pack are optional.
+
 [Check compatibility](docs/SETUP.md) · [Prepare covers](tools/cache-builder/README.md) · [Customize](docs/CUSTOMIZE.md) · [Build and test](CONTRIBUTING.md)
 
 Asterism extends [KOReader](https://github.com/koreader/koreader) and [Aleph](https://github.com/lara-2-ko/aleph.koplugin) on Kobo. Browse a shelf of large PDFs offline, jump back to a reference without losing your page, then put the reader to sleep under the same sky you saw on Home.
 
-This build is for review on a **Kobo Clara Colour**. Its installer and reader controls have passed simulations. The packaged build still needs a clean physical installation and an evening of reading before a stable release.
+This preview targets **Kobo Clara Colour (393), firmware 4.46.23852 and KOReader v2026.07.1**. We tested the reading features on a Clara Colour development setup. The packaged preview passed installation and rollback simulations. A clean install of these exact packages on hardware is still pending.
 
 ## Turn the page without opening the textbook
 
