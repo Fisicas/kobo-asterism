@@ -29,7 +29,7 @@ def main():
     require(all(Path(name).suffix.lower() not in (".tsv",".key",".db",".sqlite",".exe",".zip",".epub",".pdf",".log") for name in names),"Unexpected tracked data")
     binary=ROOT/"tools/cache-builder/Asterism Cache Builder.exe"
     require(binary.is_file(),"Run the Windows build script first")
-    builder={n:v for n,v in files.items() if n.startswith(("tools/cache-builder/","notices/","compat/","assets/brand/","docs/","reader/")) or n in ("LICENSE","CREDITS.md","CONTRIBUTING.md","packs/roman-daily/IMAGE_CREDITS.md","packs/roman-daily/images.json")}
+    builder=dict(files)  # Keep complete sources, artwork credits and relative links together.
     builder["tools/cache-builder/Asterism Cache Builder.exe"]=binary.read_bytes()
     out=args.output
     out.mkdir(parents=True,exist_ok=False)

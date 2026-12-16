@@ -14,4 +14,4 @@ The first Unified library visit records a digest of the server root and username
 
 Before lending or transferring a reader, remove saved accounts through their own controls and check settings, backups, cached artwork, screenshots, reader history, exports and reports. Removing the extensions alone leaves that information intact. For weather choose a manual place to stop IP lookup. Remove the weather widget or use offline mode to avoid automatic weather requests.
 
-[Open-Meteo](https://open-meteo.com/) supplies forecast and geocoding data. [IPWhois](https://ipwhois.io/) supplies network location. Review provider policies before enabling these services.
+Read the [weather data license and provider limits](../CREDITS.md) before using the free services. Tapping a credit can open the corresponding provider or license site. [Open-Meteo](https://open-meteo.com/) supplies forecast and geocoding data. [IPWhois](https://ipwhois.io/) supplies network location. Review provider policies before enabling these services.

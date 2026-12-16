@@ -1,5 +1,5 @@
 {
-  "version": "2.0.0-review.1",
+  "version": "2.0.0-review.2",
   "device": "393",
   "firmware": "4.46.23852",
   "koreader": "v2026.07.1",
@@ -51,6 +51,6 @@
     "patches/asterism-study.lua": "d0813b6709cdc30c780879bbe5b43a730f130e20c164741f48176cb7dc32ea47",
     "patches/asterism-suite.lua": "837132db2ef5fbd533e81c962a54aca248a77e22d6059dc93cdf1dd56292d7e9",
     "patches/asterism-tools.lua": "c1748be0901d173331f406aed8dbb994e9425a5b73265d74ed4cc8369a59009f",
-    "patches/asterism-weather.lua": "975d1f210ce5493d1cc2a0fb6a2293da1360914e38fcfeb8e54dbdd518e335f5"
+    "patches/asterism-weather.lua": "d48ac81e81acbbfd040fa98549c6706e9ba8ae1ec0567972cad6f3b01befe557"
   }
 }

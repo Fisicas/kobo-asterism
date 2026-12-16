@@ -384,6 +384,11 @@ function Weather.tile(ctx, w, hh)
             flex(0),
         })
     end
+    -- The tile opens the weather menu. Keep the provider visible on every
+    -- forecast size, including the compact or stale result.
+    local function source()
+        return text("open-meteo.com", { s=11, w=iw, col=INK.g4, data=true })
+    end
     local hilo = T(_("H %1  L %2"), Weather.degrees(v.hi), Weather.degrees(v.lo))
     local foot = v.old and T(_("Updated %1"), os.date("%H:%M", v.at)) or hilo
     local temp = Weather.degrees(v.temp)
@@ -416,7 +421,7 @@ function Weather.tile(ctx, w, hh)
             return function()
                 local days = with_days and nextDays() or nil
                 if with_days and not days then error("no days") end
-                local body_h = hh - 2 * pad - lh1(13) - px(6) - (days and (days:getSize().h + px(8)) or 0)
+                local body_h = hh - 2 * pad - lh1(13) - lh1(11) - px(6) - (days and (days:getSize().h + px(8)) or 0)
                 local isz = math.max(px(28), math.min(body_h, px(64)))
                 local cw = iw - isz - px(12)
                 local s = bigSize(body_h - lh1(13) - lh1(12), 20, 40)
@@ -433,6 +438,7 @@ function Weather.tile(ctx, w, hh)
                     days and flex(px(8)) or false,
                     days or false,
                     flex(0),
+                    source(),
                 })
             end
         end
@@ -442,7 +448,7 @@ function Weather.tile(ctx, w, hh)
     -- Small: the place with the icon, the temperature, the words, high/low.
     local function small(with_words)
         return function()
-            local rest = lh1(12) + (with_words and lh1(12) or 0)
+            local rest = lh1(11) + lh1(12) + (with_words and lh1(12) or 0)
             local s = bigSize(hh - 2 * pad - lh1(13) - rest - px(4), 18, 40)
             while s > 18 and text(temp, { s = s, b = true }):getSize().w > iw do s = s - 2 end
             return vstack({ w = w, h = hh, pad = pad }, {
@@ -451,6 +457,7 @@ function Weather.tile(ctx, w, hh)
                 text(temp, { s = s, b = true, w = iw }),
                 with_words and text(v.words, { s = 12, w = iw, data = true }) or false,
                 text(foot, { s = 11, col = INK.g4, w = iw, data = true }),
+                source(),
             })
         end
     end
@@ -507,6 +514,28 @@ function Weather.setPlace(p, host)
     Weather.fetch(host, true)
 end
 
+-- Only user taps can open an external link. Show the URL on offline readers.
+local sources = {
+    forecast = "https://open-meteo.com/",
+    locations = "https://www.geonames.org/",
+    license = "https://creativecommons.org/licenses/by/4.0/",
+}
+local function sourceAction(action)
+    local url = sources[action.kind]
+    if not url then return false end
+    local device = require("device")
+    if device.openLink then
+        local ok, result = pcall(device.openLink, device, url)
+        if ok and result ~= false then return true end
+    end
+    toast(url)
+    return true
+end
+local function sourceRow(menu, width, label, kind)
+    return menu.row(width, {icon="info",label=label,sub=sources[kind],
+        sub_data=true,chevron=true,action={kind=kind}})
+end
+
 local function choosePlace(host, list, sheet_parent)
     local SheetUI = require("aleph_sheet_ui")
     local MenuUI = require("aleph_menu_ui")
@@ -519,10 +548,14 @@ local function choosePlace(host, list, sheet_parent)
                 for i, p in ipairs(list) do
                     rows[#rows + 1] = MenuUI.row(iw, { icon = "map-pin", label = p.name, sub = p.label, sub_data = true, chevron = true, action = { kind = "pick", i = i } })
                 end
+                rows[#rows+1]=sourceRow(MenuUI,iw,"GeoNames via Open-Meteo","locations")
+                rows[#rows+1]=sourceRow(MenuUI,iw,"Geocoding by Open-Meteo","forecast")
+                rows[#rows+1]=sourceRow(MenuUI,iw,"CC BY 4.0","license")
                 return { SheetUI.titleRow(w, _("Which place?"), nil), MenuUI.group(w, rows) }
             end, { pop_w = 480 })
         end,
         on_action = function(sheet, action)
+            if sourceAction(action) then return true end
             if action.kind ~= "pick" then return end
             local p = list[action.i]
             sheet:close()
@@ -577,11 +610,17 @@ function Weather.openMenu(host)
                         MenuUI.row(iw, { icon = "map-pin", label = _("Choose a town"), sub = cfg.place or _("Not set"), sub_data = true, chevron = true, action = { kind = "place" } }),
                     }),
                     MenuUI.segmented(w, { "°C", "°F" }, cfg.units == "f" and 2 or 1, function(i) return { kind = "units", value = i == 2 and "f" or "c" } end),
+                    MenuUI.group(w, {
+                        sourceRow(MenuUI,iw,"Weather by Open-Meteo","forecast"),
+                        sourceRow(MenuUI,iw,"Places by GeoNames","locations"),
+                        sourceRow(MenuUI,iw,"CC BY 4.0 · rounded and formatted","license"),
+                    }),
                     SheetUI.note(w, "info", "Open-Meteo uses coordinates. Auto estimates the city via ipwho.is from your public IP. A VPN may change it.", { lines = 3 }),
                 }
             end, { pop_w = 480 })
         end,
         on_action = function(sheet, action)
+            if sourceAction(action) then return true end
             local k = action.kind
             if k == "update" then
                 if not online() then

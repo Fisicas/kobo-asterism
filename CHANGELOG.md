@@ -1,5 +1,9 @@
 # Change record
 
+## 2.0.0-review.2 · 2026-12-15
+
+Identified Carina in the Home screenshot, clarified media rights and added weather and location credit links in the interface. The Windows package now includes the complete source tree and matching guides. No artwork or book data changed.
+
 ## 2.0.0-review.1 · 2026-12-15
 
 First portable review of the Asterism 1.9.0 revision 17 work. Includes 21 Lua files, three portrait tap maps, daily Home and sleep rotation, modular layouts, study tools, unified library, account-specific shelf and series views, gestures and Windows cache builder 0.2.0.

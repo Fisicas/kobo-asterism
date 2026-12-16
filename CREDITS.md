@@ -11,4 +11,12 @@ The software license does not convey rights to third-party artwork, books, logos
 
 See the [Roman image and processing credits](packs/roman-daily/IMAGE_CREDITS.md) and [precise crop record](packs/roman-daily/images.json). Captions are drawn at runtime. The optional image pack uses the six original crops without generated edits. No affiliation with or endorsement by Kobo, NASA, STScI, Caltech/IPAC or upstream projects is implied.
 
-The Windows builder uses .NET Framework and the Windows SQLite library. Weather and geocoding data come from [Open-Meteo](https://open-meteo.com/) and location estimates from [IPWhois](https://ipwhois.io/). See [privacy](docs/PRIVACY.md).
+## Media in the README
+
+The Home screenshot and the right panel of the README hero show the [Carina Nebula Complex](https://science.nasa.gov/asset/roman/carina-nebula-complex/). The portrait is a crop and resize with an interface overlay. See [the full image and processing credit](packs/roman-daily/IMAGE_CREDITS.md#2-carina-nebula-complex). The two social cards use reader captures on a separately drawn star field. The series screenshots illustrate Aleph using The Expanse, Spice and Wolf and Understanding Physics. The previews are examples of the interface. The project makes no separate license grant for book artwork or agency imagery.
+
+## External services
+
+Forecasts and place search use [Open-Meteo](https://open-meteo.com/). Place search uses [GeoNames](https://www.geonames.org/). [Open-Meteo data terms](https://open-meteo.com/en/license) specify [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/). The reader selects fields, rounds coordinates and temperatures, labels conditions and formats a short forecast. The [free service](https://open-meteo.com/en/terms) is for noncommercial use and has request limits. A software license does not confer commercial API access. Optional IP location uses [IPWhois](https://ipwhois.io/terms).
+
+The Windows builder uses .NET Framework and the Windows SQLite library. See [privacy](docs/PRIVACY.md).

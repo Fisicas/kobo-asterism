@@ -5,6 +5,10 @@ each version's changes and their dates, newest first, as BookOrbit's
 ADDITIONAL_TERMS.md asks. The original notice of what Aleph is based on
 follows the list.
 
+## Asterism extensions · 2026-12-15
+
+Asterism adapts Aleph weather for optional IP location, job scheduling, local controls and linked provider credits. Local reader patches add compact covers, study tools, a unified catalogue, navigation and synchronized wallpaper and sleep views. The Asterism distribution includes their complete Lua source. The standalone desktop builder prepares local caches. The upstream Aleph record follows.
+
 ## Changes by version
 
 - 2026-12-15 — Independent contribution by Fisicas. Pair the two Calibre-Web changes for Asterism testing. Includes the DjVu MIME alias and missing-cover control.

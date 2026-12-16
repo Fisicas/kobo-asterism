@@ -6,6 +6,8 @@ These crops are for display and identification, not calibrated science data. Eac
 
 Follow [NASA’s media guidance](https://www.nasa.gov/nasa-brand-center/images-and-media/), retain credits, check third-party restrictions and avoid any suggestion of endorsement. This project is independent of NASA, STScI and Caltech/IPAC.
 
+The crops retain each source’s image and processing credits. No copyright in the underlying frames is claimed. The software license does not license the imagery. Keep this credit file and images.json with the pack. Review third-party rights and purpose before reuse, particularly for promotions or commercial products.
+
 ## 1. Orion Nebula
 
 [NASA Science source](https://science.nasa.gov/asset/roman/orion-nebula/) · Optional pack file `Orion Nebula.png`
