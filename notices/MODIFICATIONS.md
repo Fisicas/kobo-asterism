@@ -11,6 +11,10 @@ Asterism adapts Aleph weather for optional IP location, job scheduling, local co
 
 ## Changes by version
 
+- 2026-12-15 — Display the full BookOrbit notice in a scrollable KOReader text viewer. Show the project URL when the device cannot open links.
+
+- 2026-12-15 — Check free storage for explicit thumbnail batches and route prompts through Aleph gettext.
+
 - 2026-12-15 — Independent contribution by Fisicas. Pair the two Calibre-Web changes for Asterism testing. Includes the DjVu MIME alias and missing-cover control.
 
 - 2026-12-13 — 1.5.0: Version 1.5.0

@@ -1,5 +1,9 @@
 # Change record
 
+## 2.0.0-review.3 · 2026-12-15
+
+Paired with the scrollable legal notices fix. Open Aleph settings, then About and Legal notices. The BookOrbit button displays the address when the reader cannot launch a browser.
+
 ## 2.0.0-review.2 · 2026-12-15
 
 Identified Carina in the Home screenshot, clarified media rights and added weather and location credit links in the interface. The Windows package now includes the complete source tree and matching guides. No artwork or book data changed.

@@ -1,9 +1,9 @@
 {
-  "version": "2.0.0-review.2",
+  "version": "2.0.0-review.3",
   "device": "393",
   "firmware": "4.46.23852",
   "koreader": "v2026.07.1",
-  "aleph": "8309e05ca9182c9c2782dea941c7ac8f33ed0612",
+  "aleph": "ccf078b6476762a6cbc07a8815b6a11c080a52ef",
   "builder": "0.2.0",
   "schema": "grid10",
   "requires": {
@@ -18,7 +18,7 @@
     "plugins/aleph.koplugin/_meta.lua": "57d091d66d172e5d041ee6010fe85f739acbd0cf792f1925e82b7f5f09b62835",
     "plugins/aleph.koplugin/aleph_local.lua": "e444f8bf989989016d4079141e69a97bb63e6e43ec58a7da8f6bc7496fb99888",
     "plugins/aleph.koplugin/aleph_cweb.lua": "0e7a58e03cfb2d5aab71d6ed691b7f277b628df005c9f5b5e49babce1a42d09d",
-    "plugins/aleph.koplugin/aleph_browser.lua": "19832d25b1ded10b7d65174a5be89c534ab7b5414506aec9c0565385041364a9",
+    "plugins/aleph.koplugin/aleph_browser.lua": "1c559edfe44dc25c46c319e428cadf08479ff37ad7107c1ae67ee769a60f4692",
     "plugins/aleph.koplugin/aleph_weather.lua": "b6ce50d9e9a6392539575f605509261f5f975a5f8b4bd219c911bdc5d118ee3a",
     "plugins/aleph.koplugin/aleph_job.lua": "16a548992bdcf604077ccfe259781470967845d07fb10c1aad6ef2c4c2500e96",
     "plugins/aleph.koplugin/aleph_opening.lua": "7b1a0c28eebbd55f5d8c774b98cada4a157da169309dcfdb5c7c0e6ea1f1c587",
