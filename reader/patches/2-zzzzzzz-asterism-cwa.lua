@@ -49,63 +49,89 @@ local function installNavigation(Browser,UI,Device)
         elseif b then home(b) end
     end
     local function eligible(target)
-        return target and not target.closed and not target.board_edit and not target.library_sheet
-          and not target.select and not P.panel and not Device.screen_saver_mode and not UI._input_gestures_disabled
-          and ((target.document and target.onHome and P.on("reader") and P.v.reader=="on")
-             or (target.plugin and target.current_context and target.updateItems and target.mode~="home"))
+        if not target or target.closed or P.panel or Device.screen_saver_mode or UI._input_gestures_disabled then return false end
+        if target.document then
+            return type(target.onHome)=="function" and P.on("reader") and P.v.reader=="on"
+        end
+        return target.plugin and target.current_context and target.updateItems and target.mode~="home"
+            and not target.board_edit and not target.library_sheet and not target.select
     end
     local d=Device.input and Device.input.gesture_detector
     local screen=Device.screen
     if not d or not screen or not d.feedEvent or not d.translateCoordinates or not screen.getTouchRotation then return end
     local feed,send=d.feedEvent,UI.sendEvent
-    local candidate
-    local function half(det,c)
+    local pair
+    local function valid(c)
         local t=c.current_tev
-        if not c.down or c.state~=c.tapState or not c.tapState or c.mt_gesture or not t or not t.id
-           or t.id<0 or (t.tool and t.tool~=0) or not t.x or not t.y then return end
+        return c.down and c.tapState and c.state==c.tapState and c.voidState and not c.mt_gesture
+            and t and t.id and t.x and t.y and (not t.tool or t.tool==0)
+    end
+    local function side(det,c)
+        if not valid(c) or c.current_tev.id<0 then return end
+        local t=c.current_tev
         local p={x=t.x,y=t.y}
         det:translateCoordinates({pos=p},screen:getTouchRotation())
-        if p.y<0 or p.y*4>=screen:getHeight() or p.x<0 or p.x>=screen:getWidth() then return end
+        if p.x<0 or p.x>=screen:getWidth() or p.y<0 or p.y*4>=screen:getHeight() then return end
         return p.x*2<screen:getWidth() and 1 or 2
     end
-    local function observe(det,events)
+    -- Arm on the second fresh contact, independently of KOReader's main slot numbers.
+    -- Keep native pinch, pan and hold detection active until the first lift.
+    local function arm(det,events)
+        if not events[1] then return end
+        for _,g in ipairs(events) do if g.ges~="touch" then return end end
         local top=UI:getTopmostVisibleWidget()
-        if not eligible(top) then candidate=nil;return end
-        if candidate and candidate==top and det.contact_count<2 then
-            candidate=nil
-            for _,g in ipairs(events) do
-                -- Wait for a genuine tap. A pan, pinch or hold stays with KOReader.
-                if g.ges=="two_finger_tap" then
-                    g.ges="asterism_return"
-                    return
-                end
-            end
-        end
-        if det.contact_count~=2 then candidate=nil;return end
-        for _,g in ipairs(events) do if g.ges~="touch" then candidate=nil;return end end
+        if not eligible(top) then return end
         local a,b
         for _,c in pairs(det.active_contacts) do
-            local side=half(det,c)
-            if side==1 then a=true elseif side==2 then b=true end
+            local s=side(det,c)
+            if s==1 then a=c elseif s==2 then b=c end
         end
-        if not (a and b) then candidate=nil
-        elseif events[1] then candidate=top end
+        if a and b then
+            pair={a=a,b=b,top=top,ax=a.current_tev.x,ay=a.current_tev.y,bx=b.current_tev.x,by=b.current_tev.y,
+                  rotation=screen:getTouchRotation(),doc=top.document}
+        end
+    end
+    local function check(det,slots,p)
+        local a,b=p.a,p.b
+        if det.contact_count~=2 or det.active_contacts[a.slot]~=a or det.active_contacts[b.slot]~=b
+           or not valid(a) or not valid(b) or p.rotation~=screen:getTouchRotation()
+           or p.top~=UI:getTopmostVisibleWidget() or p.doc~=p.top.document or not eligible(p.top) then return false end
+        for _,t in ipairs(slots) do if t.slot~=a.slot and t.slot~=b.slot then return false end end
+        local x,y=a.current_tev,b.current_tev
+        local limit=math.min(screen:getWidth(),screen:getHeight())*0.045
+        if math.abs(x.x-p.ax)>limit or math.abs(x.y-p.ay)>limit or math.abs(y.x-p.bx)>limit or math.abs(y.y-p.by)>limit then return false end
+        if x.id<0 or y.id<0 then return true end
+        return nil
     end
     function d:feedEvent(slots)
-        local result=feed(self,slots)
-        if candidate or self.contact_count==2 then
-            if not pcall(observe,self,result) then candidate=nil end
+        local completed
+        if pair then
+            -- Input updates the contact tables before feedEvent. Consume just this
+            -- pair on release, before it can become two single-page taps.
+            local ok,lift=pcall(check,self,slots,pair)
+            if ok and lift then
+                completed=pair
+                pair.a.state,pair.b.state=pair.a.voidState,pair.b.voidState
+            end
+            if not ok or lift~=nil then pair=nil end
         end
-        return result
+        local events=feed(self,slots)
+        if completed then
+            return {{ges="asterism_return",pos={x=completed.ax,y=completed.ay},
+                     time=slots[1].timev,asterism_target=completed.top,asterism_doc=completed.doc}}
+        end
+        if self.contact_count~=2 then pair=nil
+        elseif not pair then pcall(arm,self,events) end
+        return events
     end
     function UI:sendEvent(event,...)
         local g=event and event.handler=="onGesture" and event.args and event.args[1]
         if g and g.ges=="asterism_return" then
-            local target=self:getTopmostVisibleWidget()
-            if eligible(target) then
+            local target,doc=g.asterism_target,g.asterism_doc
+            if target and target==self:getTopmostVisibleWidget() and eligible(target) then
                 self:nextTick(function()
-                    if target==UI:getTopmostVisibleWidget() and eligible(target) then
-                        if target.document then Nav.back(target) else Nav.back(nil,target) end
+                    if target==UI:getTopmostVisibleWidget() and doc==target.document and eligible(target) then
+                        if doc then Nav.back(target) else Nav.back(nil,target) end
                     end
                 end)
             end
@@ -113,6 +139,7 @@ local function installNavigation(Browser,UI,Device)
         end
         return send(self,event,...)
     end
+
     Nav.bound=true
 end
 

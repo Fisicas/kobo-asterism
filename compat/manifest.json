@@ -1,5 +1,5 @@
 {
-  "version": "2.0.0-review.3",
+  "version": "2.0.0-review.4",
   "device": "393",
   "firmware": "4.46.23852",
   "koreader": "v2026.07.1",
@@ -38,7 +38,7 @@
     "patches/2-zzzz-asterism-library.lua": "820a8e1e4595199b949564d281e8d35d8d07af8a7e323fbd120c33ac2a101fa0",
     "patches/2-zzzzz-asterism-covers.lua": "cb1b7781499ec9621631c9ebc7af29797cb70c161e16f778fd63422a041d78eb",
     "patches/2-zzzzzz-asterism-series.lua": "daa20515c4ea3de90ee265486ac94b4342dabddf09021ea2c1213527a95bef40",
-    "patches/2-zzzzzzz-asterism-cwa.lua": "90161d0549949e3f1344a15b835ea84c92627e7d8d7a8274be5723918121cba2",
+    "patches/2-zzzzzzz-asterism-cwa.lua": "04afd7f64f7a12a10dc850c4438679bb3f582abf931e57f9338ef07dafc082da",
     "patches/asterism-exchange.lua": "09018b442df6f0d49132c21350f638f55de85af07f3ff9ea337a12e3ebb2ce1d",
     "patches/asterism-fields.lua": "8e556a099780000ffbad449a2a96e2aa020b4feb9ba6352a773851d8dba34ee7",
     "patches/asterism-figures.lua": "733f94241baaa97d29fe916356b01b865042f29e8789c197d43769852d99276b",

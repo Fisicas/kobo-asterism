@@ -389,3 +389,37 @@ for _,snow in ipairs{true,false} do
  end
 end
 print("PASS top quarter in all rotations, staggered overlap, both protocols, return to page 2, Asterism, pinch, same side, sleep and lock")
+
+-- Extra release checks for non-primary slots and staggered lifts on Kobo.
+Screen.mode=0;Screen.w,Screen.h=1072,1448
+for _,snow in ipairs{true,false} do
+    Input.snow_protocol=snow
+    for _,ids in ipairs{{0,1},{0,2},{1,2},{2,0}} do
+        for _,delay in ipairs{20,260,350} do
+            local old,oldturns,oldshots=returned,turns,calls
+            local a,b=ids[1],ids[2]
+            frame(20,pt(a,145,240));frame(delay,pt(b,900,245))
+            frame(6,pt(a,147,241),pt(b,898,247))
+            assert(returned==old)
+            if snow then release() else frame(40,{a});frame(70,{b}) end
+            drain()
+            assert(returned==old+1 and result.current_context.board_page==2)
+            assert(turns==oldturns and calls==oldshots and d.contact_count==0)
+        end
+    end
+    local old=returned
+    local function start() frame(5,pt(0,145,240),pt(1,900,245)) end
+    local function cancel() release(); drain(); assert(returned==old) end
+    start();fire(0);cancel()
+    start();frame(6,pt(2,480,140));if not snow then frame(20,{2}) end;cancel()
+    frame(5,{0,140,210,1},{1,800,180,0});cancel()
+    frame(5,{0,140,210,0},{1,800,180,0});frame(20,pt(0,400,210),pt(1,600,180));cancel()
+    start();L.device.screen_saver_mode=true;cancel();L.device.screen_saver_mode=false
+    start();ui._input_gestures_disabled=true;cancel();ui._input_gestures_disabled=false
+    start();local modal=W:new{};ui:show(modal);cancel();ui:close(modal)
+    local doc=reader.document;start();reader.document={};cancel();reader.document=doc
+    P.v.reader="off";start();cancel();P.v.reader="on"
+    start();release();ui:show(modal);drain();assert(returned==old);ui:close(modal)
+    assert(pair(100,235,930,240)==1)
+end
+print("PASS non-primary slots, >300 ms contact, no extra turns, hold, third touch, stylus, modal, changed document, sleep and lock")

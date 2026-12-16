@@ -9,6 +9,8 @@ follows the list.
 
 Asterism adapts Aleph weather for optional IP location, job scheduling, local controls and linked provider credits. Local reader patches add compact covers, study tools, a unified catalogue, navigation and synchronized wallpaper and sleep views. The Asterism distribution includes their complete Lua source. The standalone desktop builder prepares local caches. The upstream Aleph record follows.
 
+On 2026-12-15 Asterism revised the two-thumb Home shortcut to recognize overlapping contacts on release without relying on fixed touch slot IDs.
+
 ## Changes by version
 
 - 2026-12-15 — Display the full BookOrbit notice in a scrollable KOReader text viewer. Show the project URL when the device cannot open links.

@@ -1,5 +1,9 @@
 # Change record
 
+## 2.0.0-review.4 · 2026-12-15
+
+Detect two overlapping upper contacts even if the reader assigns different touch slots. Return on the first lift using the same close path as Return to menu. A hold, pinch or active dialog cancels the shortcut. The lower screenshot gesture is unchanged.
+
 ## 2.0.0-review.3 · 2026-12-15
 
 Paired with the scrollable legal notices fix. Open Aleph settings, then About and Legal notices. The BookOrbit button displays the address when the reader cannot launch a browser.

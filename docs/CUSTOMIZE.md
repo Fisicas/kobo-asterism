@@ -26,7 +26,7 @@ Open two local books and pin one reference in Study. Enable the recent reference
 | Gesture | Action |
 | --- | --- |
 | Swipe down from the top center | Quick panel. Swipe up or tap Close to dismiss. |
-| Tap one thumb on each side in the top quarter, then lift promptly | Close the book normally and return to the last Home page in the session. |
+| Touch opposite halves of the top quarter together. Lift without dragging or holding | Close the book normally and return to the last Home page in the session. |
 | Touch opposite halves of the bottom third together | Screenshot. The first overlap takes precedence over a pinch. |
 | Start a pinch in the middle band | Avoid triggering either shortcut. |
 
