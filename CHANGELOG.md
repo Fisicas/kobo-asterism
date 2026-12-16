@@ -1,0 +1,7 @@
+# Change record
+
+## 2.0.0-review.1 · 2026-12-15
+
+First portable review of the Asterism 1.9.0 revision 17 work. Includes 21 Lua files, three portrait tap maps, daily Home and sleep rotation, modular layouts, study tools, unified library, account-specific shelf and series views, gestures and Windows cache builder 0.2.0.
+
+New for this review are a clean installer with verified ownership, a fresh-account initialization path, manual-first CWA refresh and network location defaults, and portable offline tests. Existing personal deployments require a separate migration review.

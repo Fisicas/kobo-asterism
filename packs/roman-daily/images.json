@@ -1,0 +1,251 @@
+{
+  "processing": "Pixel coordinates from top left. The first crop uses left, top, right, bottom and a Lanczos resize to 4480 x 2521. The portrait crop uses x, y, width, height. WPF TransformedBitmap resampled uniformly by 8/13. RGB and ICC retained. Captions are runtime overlays.",
+  "images": [
+    {
+      "day": 1,
+      "title": "Orion Nebula",
+      "credit": "Image: NASA, STScI, Caltech/IPAC; Image Processing: Joseph DePasquale (STScI), Robert Hurt (Caltech/IPAC), Alyssa Pagan (STScI), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)",
+      "source": {
+        "page": "https://science.nasa.gov/asset/roman/orion-nebula/",
+        "download": "https://assets.science.nasa.gov/content/dam/science/missions/rst/releases/2026/12/STScI-01M912197P56F57W76FA1F75HH.jpg/jcr:content/renditions/25-Cropped.jpeg",
+        "listed": "25% Cropped, 6457 × 5909 jpeg (27.45 MB)",
+        "size": [
+          6457,
+          5909
+        ],
+        "mode": "RGB",
+        "sha256": "17743d73f976a11c061f839de5b4194528c57378fb8f610024c5853a0392253e",
+        "bytes": 28787134
+      },
+      "first_crop_xyxy": [
+        580,
+        550,
+        6400,
+        3825.0491071428573
+      ],
+      "intermediate_size": [
+        4480,
+        2521
+      ],
+      "intermediate_sha256": "0295f115d0ce3daea4dd5a6fd2ed58170fa572bc93d85393dc35db390f42a255",
+      "portrait_crop_xywh": [
+        1470,
+        84,
+        1742,
+        2353
+      ],
+      "output_size": [
+        1072,
+        1448
+      ],
+      "file": "Orion Nebula.png",
+      "bytes": 2010875,
+      "sha256": "b1423f1d2854e0310a567df4a10e78766e8029ebbc82931bffb06a2c30ff8680"
+    },
+    {
+      "day": 2,
+      "title": "Carina Nebula Complex",
+      "credit": "Image: NASA, STScI, Caltech/IPAC; Image Processing: Joseph DePasquale (STScI), Alyssa Pagan (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)",
+      "source": {
+        "page": "https://science.nasa.gov/asset/roman/carina-nebula-complex/",
+        "download": "https://assets.science.nasa.gov/content/dam/science/missions/rst/releases/2026/12/STScI-01M9127D0NP9VQR3GVYXKY7AYM.jpg/jcr:content/renditions/25-Cropped.jpeg",
+        "listed": "25% Cropped, 9811 × 6936 jpeg (83.87 MB)",
+        "size": [
+          9811,
+          6936
+        ],
+        "mode": "RGB",
+        "sha256": "0b5c3c01c61d1bcae18bac4ac3e385b5b9bad7c25a977d71dcff2936f20a67c4",
+        "bytes": 87947583
+      },
+      "first_crop_xyxy": [
+        0,
+        1270,
+        9811,
+        6790.877455357143
+      ],
+      "intermediate_size": [
+        4480,
+        2521
+      ],
+      "intermediate_sha256": "47ceeeaccfee32e60cc992428716bc3c41ef0741827475f8e10611aff6e2d9a4",
+      "portrait_crop_xywh": [
+        918,
+        44,
+        1742,
+        2353
+      ],
+      "output_size": [
+        1072,
+        1448
+      ],
+      "file": "Carina Nebula Complex.png",
+      "bytes": 2806664,
+      "sha256": "b65456161b92114e415b96680e48ca5f9b1ef83032a1bc59db085c35abb628fd"
+    },
+    {
+      "day": 3,
+      "title": "Galactic Center",
+      "credit": "Image: NASA, STScI, Caltech/IPAC; Image Processing: Alyssa Pagan (STScI), Joseph DePasquale (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)",
+      "source": {
+        "page": "https://science.nasa.gov/asset/roman/galactic-center/",
+        "download": "https://assets.science.nasa.gov/content/dam/science/missions/rst/releases/2026/12/STScI-01M91239P2E7R443PXVB8R7Y3H.jpg/jcr:content/renditions/12.5-.jpeg",
+        "listed": "12.5 %, 10861 × 12935 jpeg (59.1 MB)",
+        "size": [
+          10861,
+          12935
+        ],
+        "mode": "RGB",
+        "sha256": "bc8a61422303f88e6dde782ee43d2bfbf0399f03813a6303b3fc7d87f935aa87",
+        "bytes": 61971325
+      },
+      "first_crop_xyxy": [
+        0,
+        3420,
+        10861,
+        9531.736830357142
+      ],
+      "intermediate_size": [
+        4480,
+        2521
+      ],
+      "intermediate_sha256": "41309a330a453b6a71e3671849052b3c08c8f82ff6e5c6d64c4ce8380c0de2e3",
+      "portrait_crop_xywh": [
+        1308,
+        84,
+        1742,
+        2353
+      ],
+      "output_size": [
+        1072,
+        1448
+      ],
+      "file": "Galactic Center.png",
+      "bytes": 3642002,
+      "sha256": "db3824e85450b2bfb550ec4df3cd648270215d1605cf1545cfcc80fd229c80cd"
+    },
+    {
+      "day": 4,
+      "title": "Fornax A",
+      "credit": "Image: NASA, STScI, Caltech/IPAC; Image Processing: Alyssa Pagan (STScI), Joseph DePasquale (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)",
+      "source": {
+        "page": "https://science.nasa.gov/asset/roman/fornax-a/",
+        "download": "https://assets.science.nasa.gov/content/dam/science/missions/rst/releases/2026/12/STScI-01M90ZZTSTZEH4SZN6SVCJZVN4.jpg/jcr:content/renditions/25-Cropped.jpg",
+        "listed": "25% Cropped, 7159 × 3322 jpg (27.78 MB)",
+        "size": [
+          7159,
+          3322
+        ],
+        "mode": "RGB",
+        "sha256": "496faf992b7655f7bc8056e59d05a053497521cc26304ef22a215bdad93d3298",
+        "bytes": 29125168
+      },
+      "first_crop_xyxy": [
+        1550,
+        730,
+        6150,
+        3318.526785714286
+      ],
+      "intermediate_size": [
+        4480,
+        2521
+      ],
+      "intermediate_sha256": "9cc837af449ca590669ac2ab88d9e7018094d9ec393ce85b67cba2d70548d968",
+      "portrait_crop_xywh": [
+        410,
+        116,
+        1742,
+        2353
+      ],
+      "output_size": [
+        1072,
+        1448
+      ],
+      "file": "Fornax A.png",
+      "bytes": 2977479,
+      "sha256": "448e3f18620733b28c491a0c5686f38a85f78984037eec85713dcb613c61fbcd"
+    },
+    {
+      "day": 5,
+      "title": "Large Magellanic Cloud",
+      "credit": "Image: NASA, STScI, Caltech/IPAC; Image Processing: Alyssa Pagan (STScI), Joseph DePasquale (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC), Rachel Akeson (Caltech/IPAC), Andrea Bellini (STScI)",
+      "source": {
+        "page": "https://science.nasa.gov/asset/roman/large-magellanic-cloud/",
+        "download": "https://assets.science.nasa.gov/content/dam/science/missions/rst/releases/2026/12/STScI-01M912A0QA0JKBN3A99GAVHWZQ.jpg/jcr:content/renditions/25-Cropped.jpeg",
+        "listed": "25% Cropped, 11351 × 5649 jpeg (27.74 MB)",
+        "size": [
+          11351,
+          5649
+        ],
+        "mode": "RGB",
+        "sha256": "858c73345112947af86c1d665da9cba1badf7e07def7ce436f84ee0b61443dc3",
+        "bytes": 29088600
+      },
+      "first_crop_xyxy": [
+        3930,
+        1440,
+        11350,
+        5615.40625
+      ],
+      "intermediate_size": [
+        4480,
+        2521
+      ],
+      "intermediate_sha256": "0d472b1626bb3a7174ae037d286c96de0ba91d5e46b04cdb19459cded5e47141",
+      "portrait_crop_xywh": [
+        1330,
+        168,
+        1742,
+        2353
+      ],
+      "output_size": [
+        1072,
+        1448
+      ],
+      "file": "Large Magellanic Cloud.png",
+      "bytes": 4070567,
+      "sha256": "b3972375dc33c2a0cf2272619bd6115a728f6d4797a42c70f26a92edf4e8c3f1"
+    },
+    {
+      "day": 6,
+      "title": "Abell 3128",
+      "credit": "Image: NASA, Caltech/IPAC, STScI; Image Processing: Robert Hurt (Caltech/IPAC), Alyssa Pagan (STScI), Joseph DePasquale (STScI), Dario Fadda (STScI), Vihang Mehta (Caltech/IPAC), Maxime Rizzo (NASA-GSFC)",
+      "source": {
+        "page": "https://science.nasa.gov/asset/roman/abell-3128/",
+        "download": "https://assets.science.nasa.gov/content/dam/science/missions/rst/releases/2026/12/STScI-01M8YEM6DKGDVYNZAXYC0F3DBX.jpg/jcr:content/renditions/25.jpg",
+        "listed": "25%, 7159 × 3322 jpg (26.22 MB)",
+        "size": [
+          7159,
+          3322
+        ],
+        "mode": "RGB",
+        "sha256": "e816ee4dcb5314d536a3cb594513550c812bba3b93bcdc3cfffe358043f3c4f9",
+        "bytes": 27495388
+      },
+      "first_crop_xyxy": [
+        1220,
+        0,
+        7110,
+        3314.4397321428573
+      ],
+      "intermediate_size": [
+        4480,
+        2521
+      ],
+      "intermediate_sha256": "9a9c7a7759909513e1db5100af3b9532cde8f99b3866a687d202d830def316bf",
+      "portrait_crop_xywh": [
+        615,
+        168,
+        1742,
+        2353
+      ],
+      "output_size": [
+        1072,
+        1448
+      ],
+      "file": "Abell 3128.png",
+      "bytes": 2731015,
+      "sha256": "687b005039afbaef4486b20984b23188374e2a16796b0e737f17e1e99e886e89"
+    }
+  ]
+}

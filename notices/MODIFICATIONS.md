@@ -1,0 +1,474 @@
+# Modifications
+
+Aleph is a modified version of BookOrbit's KOReader plugin. This file lists
+each version's changes and their dates, newest first, as BookOrbit's
+ADDITIONAL_TERMS.md asks. The original notice of what Aleph is based on
+follows the list.
+
+## Changes by version
+
+- 2026-12-15 — Independent contribution by Fisicas. Pair the two Calibre-Web changes for Asterism testing. Includes the DjVu MIME alias and missing-cover control.
+
+- 2026-12-13 — 1.5.0: Version 1.5.0
+- 2026-12-13 — 1.4.109: Year in books: a cover for the highest rated book; sections go on to the next page
+- 2026-12-13 — 1.4.108: Year in books: bigger covers, on more rows, and the author's portrait
+- 2026-12-13 — 1.4.107: Year in books takes page counts from the library again
+- 2026-12-13 — 1.4.106: Year in books uses Calibre's page counts
+- 2026-12-13 — 1.4.105: Year in books shows the covers of the shortest and longest book
+- 2026-12-13 — 1.4.104: Discover's covers show a few seconds after Home, not a minute
+- 2026-12-13 — 1.4.103: Less waking, less memory: lighter Home, sync and Calibre-Web library
+- 2026-12-13 — 1.4.102: BookOrbit sync checks the server's certificate
+- 2026-12-13 — 1.4.101: Hide a book from the library and Home
+- 2026-12-13 — 1.4.100: Battery log, memory tidy and page turner check paused while the e-reader sleeps; Calibre-Web retries spaced out when the server is down
+- 2026-12-13 — 1.4.99: Shorter MODIFICATIONS.md; dates brought up to date
+- 2026-12-12 — 1.4.98: No freeze after closing a Kindle library book
+- 2026-12-12 — 1.4.97: Year in books: covers spread down the page
+- 2026-12-12 — 1.4.96: Next stop: the vertical stops whatever the title
+- 2026-12-12 — 1.4.95: Earlier and Later move widgets again (as in BookOrbit)
+- 2026-12-12 — 1.4.94: Year in books
+- 2026-12-12 — 1.4.93: WebDAV library: covers no longer held back
+- 2026-12-12 — 1.4.92: WebDAV library on Koofr: subfolders and covers
+- 2026-12-12 — 1.4.91: Calibre-Web could not be read (1.4.89's wait was too broad)
+- 2026-12-12 — 1.4.90: Cover fixes; status changes reach the Calibre-Web library
+- 2026-12-12 — 1.4.89: Cover made from the open book at close; no freeze with the Cover browser; quicker stars
+- 2026-12-12 — 1.4.88: Statistics sync checks there is room before downloading
+- 2026-12-12 — 1.4.87: WebDAV: safer unencrypted connections and size limits; safer Picture widget
+- 2026-12-12 — 1.4.86: WebDAV: password not sent unencrypted without asking; downloads checked
+- 2026-12-12 — 1.4.85: WebDAV library
+- 2026-12-12 — 1.4.84: Aleph sync over WebDAV
+- 2026-12-12 — 1.4.83: The Picture widget
+- 2026-12-11 — 1.4.82: Covers from KOReader's Cover browser
+- 2026-12-10 — 1.4.81: Calibre's content server: sharp covers and Digest sign-in
+- 2026-12-09 — 1.4.80: Settings > Home > Highlight of the day colours
+- 2026-12-09 — 1.4.79: Settings > Home > Move widgets with arrows (1.4.76's move bar, as an option)
+- 2026-12-09 — 1.4.78: Goodreads' "Mark it Currently reading?" closes only by its buttons
+- 2026-12-09 — 1.4.77: pinned pictures can be turned (free placement as in 1.4.74)
+- 2026-12-09 — 1.4.74: Remove from this Kindle stops cleanly in its last edge cases
+- 2026-12-09 — 1.4.73: Lua's memory tidied before background processes start and while reading
+- 2026-12-09 — 1.4.72: Safer Remove from this Kindle, faster collections, panels that fit
+- 2026-12-09 — 1.4.71: Kindle books: add to a collection, remove from this Kindle
+- 2026-12-09 — 1.4.70: X-Ray: a name's page never runs past the sheet
+- 2026-12-09 — 1.4.69: free placement of Home's widgets, with ways back
+- 2026-12-09 — 1.4.68: page browser: slide along the slider
+- 2026-12-09 — 1.4.67: the opening card of a Kindle book: its cover, title and author
+- 2026-12-09 — 1.4.66: Kindle books: covers of personal documents, linked to the opened copy, back to Aleph when one cannot be prepared
+- 2026-12-09 — 1.4.65: Kindle source: a crash fixed
+- 2026-12-09 — 1.4.64: the Kindle's own books in the Library (with kindle.koplugin)
+- 2026-12-08 — 1.4.63: no full collection while a background process runs (the three-minute freeze)
+- 2026-12-08 — 1.4.62: Goodreads: the finished day sent again (Goodreads' new review page)
+- 2026-12-08 — 1.4.61: a book's page: Reread right after Finished
+- 2026-12-08 — 1.4.60: Book Marks (bookmarks.reviews) in The Booksheet widget
+- 2026-12-08 — 1.4.59: the real cause: no book's details could be read with KOReader v2026.07
+- 2026-12-08 — 1.4.58: sync: books whose updates were held back are read again first, and the log says why
+- 2026-12-08 — 1.4.57: Reading goal: a row kept from an earlier copy of the file says so
+- 2026-12-08 — 1.4.56: a book's page: change the finished day, and its rereads beside it
+- 2026-12-08 — 1.4.55: the stars on a book's page answer the first tap
+- 2026-12-08 — 1.4.54: The Booksheet widget: as many headlines as fit, evenly spaced, no blank band under them
+- 2026-12-08 — 1.4.53: steppers by default again (Standard widget sizes is the setting); battery page shows the hours so far
+- 2026-12-08 — 1.4.52: Battery widget: Bluetooth on a Kindle, from the HID Passthrough plugin
+- 2026-12-08 — 1.4.51: Battery widget: other plugins can add a column to the log (mdgalati's optional idea, GitHub issue 14)
+- 2026-12-08 — 1.4.50: edit bar: each widget's own sizes again; the width and height steppers are a setting
+- 2026-12-08 — 1.4.49: Battery widget: checked against mdgalati's request; game lines, time per state, each game (GitHub issue 14)
+- 2026-12-08 — 1.4.48: sync: the refresh's log line counts only the reads that took
+- 2026-12-08 — 1.4.47: sync: a book's identity counts only when its file did not change while it was read
+- 2026-12-08 — 1.4.46: sync: the refresh keeps a kept identity unless a read succeeds; an old identity is read again before an update goes in
+- 2026-12-08 — 1.4.45: sync: kept identities from before 1.4.44 read again little by little
+- 2026-12-08 — 1.4.44: sync: a kept identity also checked by change time and inode
+- 2026-12-08 — 1.4.43: sync: an identity read before its file was replaced does not make an id "shared"
+- 2026-12-08 — 1.4.42: covers: old thumbnails no book uses are deleted
+- 2026-12-08 — 1.4.41: sync: a checksum put right while an update comes in is saved at once
+- 2026-12-08 — 1.4.40: Bookmarks: colour names under the circles (on by default on black-and-white screens)
+- 2026-12-08 — 1.4.39: covers: a failed batch is made again one book at a time (GitHub issue 17, the screenshots)
+- 2026-12-08 — 1.4.38: covers: a book is not marked "no cover" for good after one failed look (GitHub issue 17)
+- 2026-12-08 — 1.4.37: sync, coming in: a book's checksum checked against its file before it picks the book
+- 2026-12-08 — 1.4.36: footnote pop-ups take KOReader's footnote font size
+- 2026-12-08 — 1.4.35: page margins show KOReader's stable page numbers
+- 2026-12-08 — 1.4.34: sync: a checksum that cannot be checked is not used
+- 2026-12-08 — 1.4.33: Continue reading keeps its cover when its label is long (Russian)
+- 2026-12-08 — 1.4.32: sync: a book's checksum checked against its file; details that failed read again
+- 2026-12-07 — 1.4.31: shared ids: an incomplete scan matches by exact file; a wrong file's id counts
+- 2026-12-07 — 1.4.30: shared ids: the pull's index waits for every identity; books judged by their OPF
+- 2026-12-07 — 1.4.29: Fix wrongly updated books also replaces files that share an id
+- 2026-12-07 — 1.4.28: sync: an id shared by different books is not used for them
+- 2026-12-07 — 1.4.27: Find duplicate books finds copies with one Calibre/Goodreads id
+- 2026-12-07 — 1.4.26: Fix wrongly updated books finds the files sync finds
+- 2026-12-07 — 1.4.25: Clearer log lines about other copies and wrong files; sleep not counted as a blocked screen
+- 2026-12-07 — 1.4.24: Reading goal: old reports without a title left out
+- 2026-12-07 — 1.4.23: Reading goal: "?" for books finished on the other e-reader
+- 2026-12-07 — 1.4.22: Reading goal: a book counted twice, or "Not on this device" while it is here
+- 2026-12-07 — 1.4.21: Reading goal: a book on the device read again
+- 2026-12-07 — 1.4.20: More Home pages
+- 2026-12-07 — 1.4.19: Series sorted without their article; Back keeps your place in Authors and Series (a reader on Reddit)
+- 2026-12-07 — 1.4.18: The Reading goal page (after mdgalati, GitHub issue 16)
+- 2026-12-07 — 1.4.17: Battery widget: Bluetooth on a Kobo with kobo.koplugin
+- 2026-12-07 — 1.4.16: Widget width and height steppers (after mdgalati, GitHub issue 15)
+- 2026-12-07 — 1.4.15: Battery widget (after mdgalati, GitHub issue 14)
+- 2026-12-07 — 1.4.14: The Booksheet widget: the edition's date, more space
+- 2026-12-07 — 1.4.13: The Booksheet's Want to read can add to Goodreads
+- 2026-12-07 — 1.4.12: The Booksheet widget: double rule and bold headlines
+- 2026-12-07 — 1.4.11: Menu places: Aleph sync in Tools, clean-up tools in More tools
+- 2026-12-07 — 1.4.10: Goodreads cookie: encrypted on the network
+- 2026-12-07 — 1.4.9: Connect Dropbox: confirm the account; Disconnect Dropbox
+- 2026-12-07 — 1.4.8: Connect Dropbox: secure random numbers only
+- 2026-12-07 — 1.4.7: Connect Dropbox: a QR code and Allow
+- 2026-12-07 — 1.4.6: BookOrbit sync, stage 1: place, status and stars
+- 2026-12-07 — 1.4.5: The Booksheet widget (GitHub issue 12)
+- 2026-12-07 — 1.4.4: Calibre-Web: "the connection was dropped", not "answered with an error"
+- 2026-12-07 — 1.4.3: Olympus counts the pages Aleph shows
+- 2026-12-07 — 1.4.2: Selected text gets a menu like a highlight's
+- 2026-12-06 — 1.4.1: Author A–Z keeps a series in volume order
+- 2026-12-06 — 1.4.0: First stable release since 1.3.0
+- 2026-12-06 — 1.3.971: Updating a book with two or more authors
+- 2026-12-06 — 1.3.970: Replacing a book: finding it and overwriting it are different things
+- 2026-12-06 — 1.3.969: Wrong-book checks, duplicates trash, choice window, goals
+- 2026-12-06 — 1.3.968: Calibre-Web: a book whose file lists the translator first
+- 2026-12-06 — 1.3.967: Olympus nursery: the book picker appears on top
+- 2026-12-06 — 1.3.966: Sync applied in small batches; shared book-metadata reader
+- 2026-12-06 — 1.3.965: Library settings title; Aleph-style choice window
+- 2026-12-06 — 1.3.964: X-Ray "The previous book" covers the whole book
+- 2026-12-06 — 1.3.963: Goodreads addresses, failed writes, sync, library index, duplicates, statistics, EPUB
+- 2026-12-06 — 1.3.962: Goals clock, statistics upload check, data files
+- 2026-12-06 — 1.3.961: Library search yields by real time; EPUB limits; sync limits
+- 2026-12-06 — 1.3.960: Daily statistics copy, restore guard, per-download temp folders
+- 2026-12-06 — 1.3.959: Safer backups, trash, Goodreads redirects, library index
+- 2026-12-06 — 1.3.958: Sync saves progress while downloading and waits when busy
+- 2026-12-06 — 1.3.957: Fewer EPUB reads; size limit on the other reader's files
+- 2026-12-05 — 1.3.956: Sync: EPUB read failures and limits
+- 2026-12-05 — 1.3.955: Library scan saves as it goes (a GitHub report: on Android the books did not appear)
+- 2026-12-05 — 1.3.954: Calibre-Web: new books are fetched alone
+- 2026-12-05 — 1.3.953: Book page tabs
+- 2026-12-05 — 1.3.952: Russian (requested by a user)
+- 2026-12-05 — 1.3.951: Features from the BookOrbit plugin that were missing
+- 2026-12-05 — 1.3.950: Book page tabs; publication year
+- 2026-12-05 — 1.3.949: Home appears sooner
+- 2026-12-05 — 1.3.948: Aleph sync: no book is read on the screen thread
+- 2026-12-05 — 1.3.947: Searching the other reader's changes no longer exhausts memory
+- 2026-12-05 — 1.3.946: Page margins: total time in this book
+- 2026-12-05 — 1.3.945: "Resume" no longer shows a blank copy
+- 2026-12-05 — 1.3.944: Safer sync recovery and downloads
+- 2026-12-05 — 1.3.943: Unverifiable downloads are kept
+- 2026-12-05 — 1.3.942: Download checks
+- 2026-12-05 — 1.3.941: BookOrbit as a library (level 1), through its OPDS catalogue
+- 2026-12-05 — 1.3.940: Download verification and identity
+- 2026-12-05 — 1.3.939: Stricter replacing; faster checks
+- 2026-12-05 — 1.3.938: Repair: longer-titled files
+- 2026-12-05 — 1.3.936: A clearer "busy" message
+- 2026-12-05 — 1.3.935: Repair: authors with a hyphen; files that contain another book
+- 2026-12-05 — 1.3.934: Log: books already on the device
+- 2026-12-05 — 1.3.933: Find duplicates judges each file by what it contains
+- 2026-12-05 — 1.3.932: Secure connections
+- 2026-12-05 — 1.3.931: Downloads: files are only replaced when it is the same book
+- 2026-12-05 — 1.3.930: Repair: "½" titles
+- 2026-12-05 — 1.3.929: Repair finds names without accents
+- 2026-12-05 — 1.3.928: Check secure connections
+- 2026-12-05 — 1.3.927: No duplicated notes; safer Calibre-Web sign-in and downloads
+- 2026-12-05 — 1.3.926: Safer book replacement and highlight sync; vocabulary notice
+- 2026-12-05 — 1.3.925: Dictionary
+- 2026-12-05 — 1.3.924: Sync: a file that is another book inside
+- 2026-12-05 — 1.3.923: Empty information page
+- 2026-12-05 — 1.3.347: Olympus: the book picker appears at once
+- 2026-12-05 — 1.3.346: Olympus: choose a book for the nursery from Aleph's library
+- 2026-11-28 — 1.3.99: Daily pages goal
+- 2026-11-28 — 1.3.98: Page turn timing, and fewer small jobs per turn
+- 2026-11-26 — 1.3.97: Lighter on battery and memory
+- 2026-11-26 — 1.3.96: Fix wrongly updated books no longer gets KOReader killed in its search
+- 2026-11-25 — 1.3.95: A downloaded book must be the book asked for
+- 2026-11-25 — 1.3.94: Update all checks it is the same book, and logs everything
+- 2026-11-25 — 1.3.93: Calibre collections reader no longer eats the memory
+- 2026-11-25 — 1.3.92: Calibre-Web catalogue goes on where it stopped; count shown
+- 2026-11-25 — 1.3.91: Calibre-Web catalogue: a page that does not answer is asked for again
+- 2026-11-25 — 1.3.90: Update all works again (1.3.81 refused good downloads)
+- 2026-11-25 — 1.3.89: Clear search; Back from a search goes where it began
+- 2026-11-25 — 1.3.88: Stop Update all
+- 2026-11-25 — 1.3.87: Note pop-up: the four buttons in one row
+- 2026-11-25 — 1.3.86: Heartbeat no longer calls a sleep a freeze; shorter log
+- 2026-11-25 — 1.3.85: Show series in the library (option) and Back from a search
+- 2026-11-25 — 1.3.84: Update all no longer makes a second copy of a book
+- 2026-11-25 — 1.3.83: Heartbeat in the log while Aleph is open
+- 2026-11-25 — 1.3.82: Library scan no longer eats the memory (freeze after opening Library)
+- 2026-11-25 — 1.3.81: Backups before sync merges; duplicates go to a trash folder
+- 2026-11-25 — 1.3.80: Library scan no longer opens every book; note pop-up really restyled
+- 2026-11-25 — 1.3.79: Note pop-up in the highlight menu's style
+- 2026-11-25 — 1.3.78: Fix: 1.3.77 stopped KOReader at once
+- 2026-11-25 — 1.3.77: Sync schedule per part; who opens books (diagnostic)
+- 2026-11-25 — 1.3.76: Find duplicate books
+- 2026-11-25 — 1.3.75: Home and Library lag
+- 2026-11-25 — 1.3.74: Writes only when something changed
+- 2026-11-25 — 1.3.73: Jobs: how they end, index and statistics wait
+- 2026-11-25 — 1.3.72: Background jobs retry after a failed start
+- 2026-11-25 — 1.3.71: A minute's freeze from Calibre's device file fixed
+- 2026-11-25 — 1.3.70: Discover stays put, fewer Home rebuilds
+- 2026-11-25 — 1.3.69: Sync now: silent pull deaths
+- 2026-11-24 — 1.3.68: Startup timing in the log
+- 2026-11-24 — 1.3.67: Dead code removed
+- 2026-11-24 — 1.3.66: Keyboard crash, Calibre's device file
+- 2026-11-24 — 1.3.65: A book already on the device is not downloaded again
+- 2026-11-24 — 1.3.63: Home redrawn less while covers arrive
+- 2026-11-24 — 1.3.62: Fewer sidecar writes, no re-reading of every book
+- 2026-11-24 — 1.3.61: Safer statistics and goals uploads
+- 2026-11-24 — 1.3.60: Lag after closing a book
+- 2026-11-24 — 1.3.59: KOReader killed during Update all
+- 2026-11-24 — 1.3.58: The Shining, 50 and 60, 92 and 95
+- 2026-11-24 — 1.3.57: Goals on both e-readers
+- 2026-11-24 — 1.3.56: Sync in rounds (Sync now kept failing after Send every book)
+- 2026-11-24 — 1.3.55: Two Calibre ids do not make two books
+- 2026-11-24 — 1.3.54: Sync hardened
+- 2026-11-24 — 1.3.53: Statistics: reading added back before the download; longer download
+- 2026-11-24 — 1.3.52: States of books never opened here sent too
+- 2026-11-24 — 1.3.51: Statistics merged without taking away; reading added back; last open sent along
+- 2026-11-24 — 1.3.42: Aleph sync: highlights and notes for the book you are reading
+- 2026-11-24 — 1.3.41: Calibre-Web: the real cause of the 15 s, and the library at once
+- 2026-11-24 — 1.3.40: Calibre-Web catalogue read in a fraction of the time
+- 2026-11-24 — 1.3.39: Calibre-Web library: no 15-second wait after a pause
+- 2026-11-24 — 1.3.38: Lighter and quicker: rebuilds, downloads, Goodreads, memory
+- 2026-11-24 — 1.3.37: Aleph sync: sleep, Wi-Fi on, and books opened offline
+- 2026-11-24 — 1.3.36: Week starts on Monday or Sunday
+- 2026-11-23 — 1.3.35: Diagnostic: memory after each Calibre-Web download
+- 2026-11-23 — 1.3.34: Home not rebuilt behind another window
+- 2026-11-23 — 1.3.33: Collections from Calibre: no 618 MB read per download
+- 2026-11-23 — 1.3.32: Heavy background work one at a time
+- 2026-11-23 — 1.3.31: Aleph sync: Sync sends the book you are reading
+- 2026-11-23 — 1.3.30: Aleph sync: the jump offer sooner
+- 2026-11-23 — 1.3.29: Settings pages use their space
+- 2026-11-23 — 1.3.28: Settings > Home > Games: names clear of their icons
+- 2026-11-23 — 1.3.27: A chosen widget colour keeps Accents
+- 2026-11-23 — 1.3.26: Aleph sync: the same book in two different files
+- 2026-11-23 — 1.3.25: Calibre-Web: the catalogue without running out of memory
+- 2026-11-23 — 1.3.24: Aleph sync: a book left out is a failure
+- 2026-11-23 — 1.3.23: Aleph sync: own Dropbox client, failures reported
+- 2026-11-23 — 1.3.20: Goodreads: no second reading; Aleph's own Dropbox sync
+- 2026-11-21 — 1.3.18: Bingo tags are not genres in Calibre-Web either
+- 2026-11-21 — 1.3.17: Calibre-Web in the Library
+- 2026-11-21 — 1.3.16: "Light" for the frontlight, not the colour
+- 2026-11-21 — 1.3.15: Any colour for a widget, from the colour wheel
+- 2026-11-21 — 1.3.14: A chosen widget colour shows in Accents too
+- 2026-11-21 — 1.3.13: Calibre-Web behind a proxy: redirections followed
+- 2026-11-21 — 1.3.12: Calibre-Web's settings saved at once
+- 2026-11-21 — 1.3.11: Calibre-Web opened without stopping the device
+- 2026-11-21 — 1.3.10: Show the password while typing it
+- 2026-11-21 — 1.3.9: Calibre-Web
+- 2026-11-21 — 1.3.8: Highlight menu: the colours' names, if wanted
+- 2026-11-21 — 1.3.7: Highlight menu: choose its colours and buttons
+- 2026-11-21 — 1.3.6: The top menu's Controls tab, editable
+- 2026-11-20 — 1.3.5: Highlight menu: every colour in the row
+- 2026-11-20 — 1.3.4: Games widget
+- 2026-11-20 — 1.3.3: Highlight menu: colour row, new button order, arrows optional
+- 2026-11-20 — 1.3.2: Reading bingo is now Book bingo
+- 2026-11-20 — 1.3.1: Way back stays until its chevron
+- 2026-11-20 — 1.3.0: (release)
+- 2026-11-20 — 1.2.59: Gathering dust shows the book's cover
+- 2026-11-20 — 1.2.58: Reading rhythm in orange
+- 2026-11-20 — 1.2.57: Finish forecast: a new book's pace over the days it has been read
+- 2026-11-20 — 1.2.56: Hours read: since when and this year on a narrow tile again
+- 2026-11-20 — 1.2.55: Hours read: its lines whole, in any tile
+- 2026-11-20 — 1.2.54: Hours read widget
+- 2026-11-20 — 1.2.53: A tap on a text field always brings the keyboard up
+- 2026-11-19 — 1.2.52: Every background job named in the log
+- 2026-11-19 — 1.2.51: Low memory on Home: freed sooner, covers wait
+- 2026-11-19 — 1.2.50: This week's dots in its colour
+- 2026-11-19 — 1.2.49: Checks before the 1.3 release
+- 2026-11-19 — 1.2.47: The wallpaper picker opens in the images folder
+- 2026-11-19 — 1.2.46: French and Italian; translation fixes
+- 2026-11-19 — 1.2.45: Rename and delete collections
+- 2026-11-19 — 1.2.44: Reading bingo: medium tile, bigger bold squares
+- 2026-11-19 — 1.2.43: Edit Home's buttons without the wallpaper text outline
+- 2026-11-19 — 1.2.42: Goals rings: clear of the ring, names above
+- 2026-11-19 — 1.2.41: Goodreads: its answer in the log; a book it will not shelve found again
+- 2026-11-19 — 1.2.40: Colours for Reading DNA, Reading rhythm and Year projection
+- 2026-11-19 — 1.2.39: Goals and Diversity score in their own colours; rings on a large Goals
+- 2026-11-18 — 1.2.38: Startup: covers never made while the screen waits; cleanup
+- 2026-11-18 — 1.2.37: X-Ray: detailed descriptions; where a name comes up and who with
+- 2026-11-18 — 1.2.36: Goodreads sign-in row says whether it is signed in
+- 2026-11-18 — 1.2.35: Who keeps asking for redraws; the Goodreads warning stays
+- 2026-11-18 — 1.2.34: A memory diary in the log
+- 2026-11-18 — 1.2.33: Goodreads: warning about advokatb's plugin; only Aleph's own
+- 2026-11-18 — 1.2.32: Goodreads inside Aleph
+- 2026-11-18 — 1.2.31: Goodreads: the book's own Goodreads id wins
+- 2026-11-18 — 1.2.30: Tap an author on a book's page
+- 2026-11-18 — 1.2.29: Low memory: background work waits; memory in the log
+- 2026-11-18 — 1.2.28: Reading bingo
+- 2026-11-18 — 1.2.27: Monthly challenge, Reading rhythm, Year projection, Diversity score
+- 2026-11-18 — 1.2.26: Reading DNA widget
+- 2026-11-18 — 1.2.25: Daily, weekly and monthly goal widgets
+- 2026-11-18 — 1.2.24: Goals widget: day, week, month and year
+- 2026-11-18 — 1.2.23: Sort by progress in Reading
+- 2026-11-18 — 1.2.22: Hold Wi-Fi in the top menu: networks in range
+- 2026-11-18 — 1.2.21: Fonts for Home and the top menu
+- 2026-11-18 — 1.2.20: Bluetooth switch with the Kobo plugin
+- 2026-11-18 — 1.2.19: Home's text over a dark wallpaper
+- 2026-11-18 — 1.2.18: Goodreads: Read never sent twice
+- 2026-11-17 — 1.2.17: Collections from Calibre; Aleph above Bookshelf
+- 2026-11-16 — 1.2.16: Weather widget
+- 2026-11-16 — 1.2.15: Go to most recent page after any jump
+- 2026-11-16 — 1.2.14: Time left: one estimate for Home and the book
+- 2026-11-16 — 1.2.12: Goodreads: no second reading; Calibre page count
+- 2026-11-16 — 1.2.11: (testing)
+- 2026-11-15 — 1.2.10: (testing)
+- 2026-11-15 — 1.2.9: (testing)
+- 2026-11-15 — 1.2.8: (testing)
+- 2026-11-15 — 1.2.7: (release)
+- 2026-11-15 — 1.2.6: (testing)
+- 2026-11-15 — 1.2.5: (testing)
+- 2026-11-15 — 1.2.4: (testing)
+- 2026-11-15 — 1.2.3: (testing)
+- 2026-11-15 — 1.2.2: (testing)
+- 2026-11-15 — 1.2.1: (testing)
+- 2026-11-15 — 1.2.0: (release)
+- 2026-11-15 — 1.1.60: (testing)
+- 2026-11-15 — 1.1.59: (testing)
+- 2026-11-15 — 1.1.58: (testing)
+- 2026-11-15 — 1.1.57: (testing)
+- 2026-11-14 — 1.1.56: (testing)
+- 2026-11-14 — 1.1.55: (testing)
+- 2026-11-14 — 1.1.54: (testing)
+- 2026-11-14 — 1.1.53: (testing)
+- 2026-11-14 — 1.1.52: (testing)
+- 2026-11-14 — 1.1.51: (testing)
+- 2026-11-14 — 1.1.50: (testing)
+- 2026-11-14 — 1.1.49: (testing)
+- 2026-11-14 — 1.1.48: (testing)
+- 2026-11-14 — 1.1.47: (testing)
+- 2026-11-14 — 1.1.46: (testing)
+- 2026-11-14 — 1.1.45: (testing)
+- 2026-11-14 — 1.1.44: (testing)
+- 2026-11-14 — 1.1.43: (testing)
+- 2026-11-14 — 1.1.42: (testing)
+- 2026-11-14 — 1.1.41: (testing)
+- 2026-11-13 — 1.1.40: (testing)
+- 2026-11-13 — 1.1.39: (testing)
+- 2026-11-13 — 1.1.38: (testing)
+- 2026-11-13 — 1.1.37: (testing)
+- 2026-11-13 — 1.1.36: (testing)
+- 2026-11-13 — 1.1.35: (testing)
+- 2026-11-13 — 1.1.34: (testing)
+- 2026-11-13 — 1.1.33: (testing)
+- 2026-11-13 — 1.1.32: (testing)
+- 2026-11-13 — 1.1.31: (testing)
+- 2026-11-13 — 1.1.30: (testing)
+- 2026-11-13 — 1.1.29: (testing)
+- 2026-11-13 — 1.1.28: (testing)
+- 2026-11-13 — 1.1.27: (testing)
+- 2026-11-13 — 1.1.26: (testing)
+- 2026-11-12 — 1.1.25: (testing)
+- 2026-11-11 — 1.1.24: (testing)
+- 2026-11-11 — 1.1.23: (testing)
+- 2026-11-11 — 1.1.22: (testing)
+- 2026-11-11 — 1.1.21: (testing)
+- 2026-11-11 — 1.1.20: (testing)
+- 2026-11-11 — 1.1.19: (testing)
+- 2026-11-11 — 1.1.18: (testing)
+- 2026-11-11 — 1.1.17: (testing)
+- 2026-11-11 — 1.1.16: (testing)
+- 2026-11-11 — 1.1.15: (testing)
+- 2026-11-11 — 1.1.14: (testing)
+- 2026-11-11 — 1.1.13: (testing)
+- 2026-11-11 — 1.1.12: (testing)
+- 2026-11-11 — 1.1.11: (testing)
+- 2026-11-10 — 1.1.10: (testing)
+- 2026-11-10 — 1.1.9: (testing)
+- 2026-11-10 — 1.1.8: (testing)
+- 2026-11-10 — 1.1.7: (testing)
+- 2026-11-10 — 1.1.6: (testing)
+- 2026-11-10 — 1.1.5: (testing)
+- 2026-11-10 — 1.1.4: (testing)
+- 2026-11-10 — 1.1.3: (testing)
+- 2026-11-10 — 1.1.2: (testing)
+- 2026-11-10 — 1.1.1: (testing)
+- 2026-11-10 — 1.1.0: Everything since 1.0.1, tested as 1.0.2 to 1.0.7.
+- 2026-11-10 — 1.0.1: fixes
+- 2026-11-09 — 1.0.0: first release
+- 2026-11-09 — 0.1.66: crash at startup with Aleph dialogs on
+- 2026-11-09 — 0.1.65: KOReader's own windows in Aleph's style
+- 2026-11-09 — 0.1.64: Top menu settings in Aleph
+- 2026-11-09 — 0.1.63: picture pins found again after the rename
+- 2026-11-09 — 0.1.62: Faster board, less memory
+- 2026-11-09 — 0.1.61: picture pins no longer run KOReader out of memory
+- 2026-11-09 — 0.1.60: the folder and files renamed to Aleph
+- 2026-11-09 — 0.1.59: finding X-Ray, KOSyncthing+ and Reading insights
+- 2026-11-09 — 0.1.58: the plugin is now called Aleph
+- 2026-11-09 — 0.1.57: Reading Board button in the reader's top menu
+- 2026-11-09 — 0.1.56: X-Ray in the reader menu
+- 2026-11-09 — 0.1.55: book margins: stats at the top and bottom of pages
+- 2026-11-09 — 0.1.54: Controls tab: room under the status line
+- 2026-11-09 — 0.1.53: goal widget opens the finished books
+- 2026-11-09 — 0.1.52: reader menu: each tab its own height
+- 2026-11-09 — 0.1.51: Statistics widgets: finding Reading insights
+- 2026-11-09 — 0.1.50: reader menu at the bottom
+- 2026-11-09 — 0.1.49: page browser opens without flashing
+- 2026-11-09 — 0.1.48: more Statistics widgets open Reading insights
+- 2026-11-09 — 0.1.47: page browser: memory, ⋮, swipe up
+- 2026-11-09 — 0.1.46: pin badge anywhere on the page
+- 2026-11-09 — 0.1.45: Statistics widgets open Reading insights
+- 2026-11-09 — 0.1.44: bookmarks page: its own options
+- 2026-11-09 — 0.1.43: page browser
+- 2026-11-09 — 0.1.42: bookmarks page, sort, header fix
+- 2026-11-09 — 0.1.41: pin drawer: zoom and a large size
+- 2026-11-09 — 0.1.40: bookmarks list: pager, filter rows, options sheet
+- 2026-11-09 — 0.1.39: posts under menus, table of contents panel, one-row dictionary buttons
+- 2026-11-09 — 0.1.38: this-book action, gesture shortcut, Tools pin, highlight drawer and text pages
+- 2026-11-09 — 0.1.37: Quick Top Bar built in
+- 2026-11-09 — 0.1.36: highlight posts and pins after ZenOS
+- 2026-11-08 — 0.1.35: highlight posts: no freeze, menu steps aside
+- 2026-11-08 — 0.1.32: bottom-corner pin panel
+- 2026-11-08 — 0.1.31: pin thumbnail crash
+- 2026-11-08 — 0.1.30: pin close redraw
+- 2026-11-08 — 0.1.29: pin badge
+- 2026-11-08 — 0.1.12: KOSyncthing+ button
+- 2026-11-08 — 0.1.11: charging indicator
+- 2026-11-08 — 0.1.10: light-popup fix
+- 2026-11-08 — 0.1.9: light-popup patch
+
+## Origin
+
+This is a modified version of BookOrbit and is not an official BookOrbit release.
+
+Based on the user's saved `koreader-plugin/bookorbit.koplugin` source, whose main module reports plugin version 2.1.0, and the accompanying BookOrbit 3.6.0 distribution's license notices.
+
+- Replaced the lifecycle/controller with `main.lua`, `aleph_browser.lua` and `aleph_local.lua`.
+- Reused and namespaced the native board drawing, geometry, editing, themes, icons, companion sprites, chapter maps and read-only statistics helpers.
+- Omitted the API, authentication, provisioning, server catalog, download/upload, sync/conflict handling and update modules.
+- Replaced remote navigation with local indexing, book details, author/series grouping, search, sorting and filters.
+- Replaced the sync action with local refresh. Removed server-only widget choices and starter tiles. Read statistics exclusively from KOReader's local database.
+- Added cancel-safe indexing, local cover extraction and caching, separate settings, tests and packaging scripts.
+
+The original downloaded source folders are reference material and are not part of the installable plugin. The distributed Lua files are the exact runtime source; no compiled application or hidden server component is required.
+- Added an optional Silverfish widget (`aleph_silverfish.lua`, `aleph_integrations.lua`) that reads the separately installed Silverfish plugin.
+- Added genre filtering and a Genres list using book tags (EPUB subjects or Calibre metadata.opf).
+- Faster first load: time-sliced library scan, cover thumbnails (cache/aleph/thumbs), next-page cover prefetch and progressive cover redraw.
+- Swipe down from the top edge opens KOReader's top menu while the board is open.
+- Rebuilt the book page after the BookOrbit detail layout without any server state (`aleph_detail.lua`); holding a cover opens it; Book information shows a progress notice and reports failures; the back button returns to where the page was opened.
+- Rebuilt the library page after BookOrbit's list page (`aleph_library_view.lua`, `aleph_list_data.lua`; adapted from BookOrbit's list view and list data, modified 2026-11-07): header with Wi-Fi, battery and clock, Search and menu; toolbar with Sort, Filter and Collection buttons and the List / Grid switch; A–Z thumb index; pager with Jump; top sheets for sort and filter. The Collection button (BookOrbit's Library button) chooses the whole library or one of KOReader's collections.
+- `aleph_local.lua`: query now takes `order`, `collection` and `format`, sorts by series then volume, and reports collections and formats.
+- `main.lua`: "Open at file browser startup" no longer waits for a FileManagerReady event (KOReader does not send one); the plugin opens the board itself shortly after it loads inside the file browser, which also covers returning from a book.
+- `aleph_list_data.lua`: a finished book's date is converted before it is parsed (fixes a crash when opening the library).
+- Series page: opening a series now shows BookOrbit's series page instead of the plain library grid (`aleph_library_view.lua`: `seriesLayout`, `seriesBody`, `stackFit`, adapted from BookOrbit's list pages and list view, modified 2026-11-07; `aleph_list_data.lua`: `distinctTitles`; `aleph_browser.lua`: `buildSeriesPage`). It shows the stacked covers, "x of N read" with one ruler segment per book, Up next with Continue, and the numbered Reading order list or grid.
+- Menu and settings restyled after BookOrbit: the menu button opens a BookOrbit-style sheet (`aleph_menu_sheet.lua`, `aleph_menu_page.lua`, `aleph_menu_ui.lua`, adapted from BookOrbit's menu sheet, menu page and menu UI kit, modified 2026-11-07) with Customize/History/Files tiles, a Go to card with counts and Settings and About rows. Settings is now a BookOrbit-style page (`aleph_settings_page.lua`, adapted from BookOrbit's settings page): groups for Profile (your name, yearly goal), Opening, Home (layout, tile style, colour, interface size, reset), Library folders and About. `aleph_browser.lua`: `showMenu`, `menuRun`, `loadHistory`, `showSettings` now use them.
+- Authors and Series lists: opening Authors or Series from the menu or Home now shows BookOrbit's index pages instead of a plain pop-up list (`aleph_library_view.lua`: `authorRow`, `seriesRow`, `authorCell`, `seriesCell`, `groupsGeometry`, `groupsBody`, `fan`, `seriesStrip`, `seriesBar`; `aleph_list_data.lua`: series and author rules; `aleph_local.lua`: `groupEntries`; `aleph_browser.lua`: `loadIndex`, `buildIndexPage`, `indexRun`; adapted from BookOrbit's list view, list pages and list data, modified 2026-11-07). Rows show stacked covers, a status or series progress bar on the right, the A–Z thumb index with letter marks, Sort (Name A–Z, Name Z–A, Most books) and Show (Everyone / Reading now / Read, All series / In progress / Finished) controls, the List / Grid switch and the Jump pager. Back from an author's or series' books returns to the list.
+- Book page: the stars and the status are tappable. A star sets the rating (the same star again clears it) and the status opens Unread / Reading / Finished / On hold; both are written to KOReader's own sidecar through `Local:setRating` and `Local:setStatus`. Unread is stored as KOReader's own "new" status.
+- `main.lua`: opening at startup and after closing a book now waits until the file browser is the topmost screen (checked every quarter second for up to 15 seconds) instead of opening after a fixed delay, and also starts when a book is closed. The Opening setting is written to disk as soon as it is changed.
+- Book page: the status and the … menu are Reading Board sheets (`ListView.optionsSheet` / `ListView.withSheet` in `aleph_library_view.lua`) instead of KOReader's plain menus; added Add to collection (switches per collection, New collection…) through KOReader's own collections (`Local:setInCollection`, `Local:createCollection`). Not in the original BookOrbit plugin, whose collections live on its server. Collections and History link tiles are back in the widget catalog and the default Library pages, with counts and names.
+- `main.lua`: opening at startup and after closing a book now follows ZenOS: a class-level hook on KOReader's `FileManager:showFiles` shows the board right after the file browser is built, plus one opening from the plugin's own start for the first browser of a session. Each file browser opens the board once. If opening fails, a message with the reason is shown.
+- Select several books: in the library list, holding a book starts a selection, tapping others adds or removes them (checkboxes on covers and rows, "N selected" header, ✕ ends it, Back closes the menu then ends the selection). The "…" in the header opens a Reading Board sheet (same style as the book page's) with Reading status (Unread / Reading / Finished / On hold for all selected), Add to collection (a switch per collection, showing "2 of 3" when only some are in it, plus New collection…) and Select all. `aleph_browser.lua`: `selectHold`, `selectRun`, `selectSheetModel`; `aleph_library_view.lua`: books pass `select`/`selected` to rows and covers, the header menu uses the "…" icon; `aleph_local.lua`: `collectionCounts`, `setManyInCollection`.
+- Menu sheet: the title is now "Dashboard" (it showed the user's name); the name still greets on Home.
+- Home and library headers: the Wi-Fi icon is larger with a heavier stroke, the battery outline is a solid line of at least 2 px with square fill edges and a darker percentage (`aleph_board_ui.lua`, `statusCluster`). Silverfish widget: the bubble text is centred vertically (`aleph_silverfish.lua` measured the text with a fixed height before, which kept it at the top).
+- About page: the pill reads "Based on BookOrbit's plugin" (still links to the BookOrbit project) because Reading Board does not use BookOrbit's server; the Legal notices keep the required "Powered by BookOrbit" notice unchanged. Library filter: the Genre, Collection and Format pick sheets are paged (two columns per page, a pager under the list) so long lists fit the screen (`ListView.pickSheet`, `Browser:libraryRun`). Status icons: the Wi-Fi icon is a little smaller (15) so its top and bottom line up with the battery.
+- Dialogs in the board's style: `aleph_panel.lua` (a pop-up host that draws only its panel, over a book too), `aleph_opening.lua` (the "Opening file" message becomes a card with cover, title and author, through a hook on `ReaderUI:showReaderCoroutine`), `aleph_input.lua` (a subclass of KOReader's InputDialog with a rounded panel, field and pill buttons; used for the search prompt and the board's other prompts), `aleph_highlight.lua` and `aleph_color_wheel.lua` (one sheet for a highlight's style and color with icon tiles, renamable colors and a color wheel; the highlight dialog's Style and Color buttons are merged). A Dialogs switch in Settings turns it off.
+- Select several books also works on a series page: hold a book to start, tap others to add or remove them, the same "…" menu sets the reading status of all, adds them to a collection or selects the whole series. The Continue button rests while selecting (`aleph_browser.lua`: `buildSeriesPage`; `aleph_library_view.lua`: `seriesBody`). Opening another list ends a selection.
+- Quick controls: the Syncthing button now lights while Syncthing runs even when KOSyncthing+'s isRunning says no (the process list is checked, kept 3 seconds), and the board looks again 2, 5, 10 and 20 seconds after Start Syncthing (`aleph_integrations.lua`: `syncthingRunning`, `watchSyncthing`).
+- Dictionary pop-up restyled (`aleph_dictionary.lua`, hook on `DictQuickLookup:init`): board font and frame, header, pencil, rounded button cells with icons for Previous / Next dictionary, Highlight, Wikipedia, Search and Close. `BoardMetrics.faceFile` added.
+- Highlight menu restyled (`aleph_highlight.lua`: `openActions`, replaces `ReaderHighlight:showHighlightDialog`), and the highlight prompt setting (style, color, style and color) opens the style and color sheet for a new highlight (`showHighlightPrompt` hook; `openSheet` with `new`).
+- Author portraits (optional, Settings > Author portraits): `aleph_portraits.lua` looks authors up on Open Library and Wikipedia, caches the photos and draws them round; the Authors list (`aleph_library_view.lua`: `authorRow`, `authorCell`; `aleph_browser.lua`: `buildIndexPage`) shows them; Settings has the switch, Download all, Stop and Remove.
+- Header status: the Wi-Fi and battery icons are BookOrbit's again; the charging bolt is a thin outline as tall as the Wi-Fi icon (`BoardUI.statusCluster`).
+- Highlight More / selected-text menu (`aleph_highlight.lua`: `openMenu`, replaces `ReaderHighlight:onShowHighlightMenu`) and the highlight Details viewer (`aleph_bookmark.lua`, restyles KOReader's TextViewer for bookmark details only) in the board's style; the tappable cell is shared (`aleph_cell.lua`).
+- A diagonal swipe on a Reading Board page does a full screen refresh (`Browser:onSwipe`).
+- Start Syncthing (quick controls): the call to KOSyncthing+ now passes something that works as both its touch menu and a callback, uses only the plugin's own isRunning to decide Syncthing is already up (the process list only lights the button), tries the plugin's plain start if the menu routine fails, shows the error text if both fail, and says after 8 seconds if Syncthing is still not running (`aleph_integrations.lua`).
+- Start Syncthing (quick controls) now calls KOSyncthing+'s start-only `runManualStart` (the menu entry's toggle can stop Syncthing, so it is no longer used); KOSyncthing+ itself shows its progress and any error. Reviewed against KOSyncthing+'s source.
+- KOReader's Exit and Restart now also close the board (and its open pages, sheets and panels): the board was keeping KOReader running because it stayed on screen after the file browser closed (`main.lua`: `Board:onCloseWidget`).
+- Start Syncthing (quick controls): the page is no longer redrawn every few seconds after the tap, only when Syncthing's state changes; the tap now shows "Starting Syncthing…" (or says it is already starting or running); KOSyncthing+ is also found by its methods when it is not registered under its usual name.
+- KOSyncthing+ is also found through its global interface (`KOSyncthingPlusAPI`), not only on the file browser; the button says when it is not found and rescans the library instead (`aleph_integrations.lua`: `syncthing`).
+- Author portrait questions use a Reading Board dialog (`aleph_confirm.lua`). The dictionary pop-up is docked to the bottom of the screen and set in the board's body size, and footnote popups use the board's font and size (`aleph_dictionary.lua`, reading KOReader's settings through an override only while they are built). Pinned pages (`aleph_pins.lua`): Pin in the text menu, Pin image on pictures, a side dock, a list, a full screen viewer through KOReader's image viewer, a gesture action and a status bar count; the newest pin is KOReader's own pinned page. Existing highlights can be stretched or shortened by holding an end and dragging (`aleph_highlight.lua`: `installDrag`). A vertical swipe on the left or right edge of any board page changes brightness or warmth (`Browser:adjustLight`).
+- Pinned pages: a picture can be pinned again (a bitmap is a cdata, which the pin code did not recognise), and the collapsed dock is a chip with a pin and the count at the bottom right of the page, above the status bar (`aleph_pins.lua`). Highlights: while a highlight's menu is open a post and knob marks each end (`Handles` in `aleph_highlight.lua`) and dragging a knob stretches or shrinks the highlight; the menu is placed beside the highlight, not over it. The earlier hold-the-edge hook was removed.
+- Reader screens in the board's style: the image viewer's button row (`aleph_imageviewer.lua`), the table of contents and the bookmarks list with a quick type, style and color filter (`aleph_menu_skin.lua`), and the reader controls panel with a new Background tab (`aleph_config.lua`: tab icons, fonts, choice buttons, White / Paper / Sepia / Gray / Custom page color). `aleph_cell.lua` gained active, swatch and sample cells. Icons settings, crop, type and contrast added.
+- `Board:showBookPage(path)` and `Browser:openBookPage` open the board's book page over the reader for one book (used by QuickTopBar's cover); Back closes the board.
+- Reader hang hunt (no cause confirmed): the pinned pages dock is now a window only while the book has pins (before, every book got an invisible full-screen window over the page); it appears when the first pin is added and closes with the last (`aleph_pins.lua`: `Pins.ensureDock`). Each step Reading Board takes when a book opens is logged to koreader/crash.log as "Reading Board: reader step <name>" and "... done", so the last line before a hang names the step (`main.lua`, `aleph_opening.lua`).
+- Pinned pages dock: its window now covers only the chip or the open panel (`Dock:syncArea`), not the whole screen, so it no longer sits in front of every gesture on the page. Found while reading a crash log: the earlier "attempt to call method copy" crash when a pinned page's thumbnail arrived is the one `Pins.render` already fixes by copying `tile.bb`.
