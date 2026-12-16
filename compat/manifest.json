@@ -3,7 +3,7 @@
   "device": "393",
   "firmware": "4.46.23852",
   "koreader": "v2026.07.1",
-  "aleph": "e430e6e68876c0a48ca7f31f5db69f7848810a03",
+  "aleph": "8309e05ca9182c9c2782dea941c7ac8f33ed0612",
   "builder": "0.2.0",
   "schema": "grid10",
   "requires": {
@@ -25,7 +25,7 @@
     "plugins/aleph.koplugin/aleph_https.lua": "1a1b6411e36260dabd967f963d81b4e9c1ead7727f53c2bdb43d2396eab6b6d2",
     "plugins/aleph.koplugin/main.lua": "e1528522b0d15b704d1378a2a5d956a571a0d573ad7fa775275c98f61abd3b70",
     "plugins/aleph.koplugin/aleph_board_host.lua": "271507f9c2efd9b920c530091ada667be407165a9ac6547a45e0d9d932d4c46c",
-    "plugins/aleph.koplugin/aleph_missing_covers.lua": "499bcfbf984139667bc602f6cd9b8088abc6d5263618f0e4724bb2b47d8bd99f"
+    "plugins/aleph.koplugin/aleph_missing_covers.lua": "9208b7b38430d18133d76ddd9ef5d42da96d37fff392b1b35ac1d20db0cb66d5"
   },
   "files": {
     "data/asterism-maps-r17/01 - Two thumbs.png": "bd8411e0630389b9870600dc8e77cec75d2b773c2a125f46fb93f3ee76d207ee",

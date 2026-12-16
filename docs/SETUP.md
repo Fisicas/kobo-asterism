@@ -6,7 +6,7 @@ This is a local review build. Test with a spare setup first. Do not point this i
 | --- | --- |
 | Reader | Kobo Clara Colour 393, firmware 4.46.23852 |
 | KOReader | [v2026.07.1](https://github.com/koreader/koreader/releases/tag/v2026.07.1), user patches enabled |
-| Aleph | 1.5.0 based on [08dae32](https://github.com/lara-2-ko/aleph.koplugin/tree/08dae32bfd9a2ad631d373409ea6b5459fe8cf53), **plus** the two reviewed contributions. The required local pairing is `e430e6e68876c0a48ca7f31f5db69f7848810a03`. |
+| Aleph | 1.5.0 based on [08dae32](https://github.com/lara-2-ko/aleph.koplugin/tree/08dae32bfd9a2ad631d373409ea6b5459fe8cf53), **plus** the two reviewed contributions. The required local pairing is `8309e05ca9182c9c2782dea941c7ac8f33ed0612`. |
 | Desktop | Python 3.11+ for the installer, Windows 10/11 x64 for the optional cache builder |
 
 The exact [manifest](../compat/manifest.json) checks 19 prerequisite files including the missing-cover helper. Stock Aleph alone will stop at preview. Do not edit the hashes to work around this.
