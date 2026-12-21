@@ -10,9 +10,23 @@ Start with the reader ZIP and the [paired Aleph plugin](https://github.com/Fisic
 
 [Check compatibility](docs/SETUP.md) · [Prepare covers](tools/cache-builder/README.md) · [Customize](docs/CUSTOMIZE.md) · [Build and test](CONTRIBUTING.md)
 
+**[Optional Bluetooth page turners](addons/page-turners/)** · Use a Logitech Spotlight to turn pages and toggle the frontlight. Other remotes can try the button test in the v0.7 preview.
+
 Asterism extends [KOReader](https://github.com/koreader/koreader) and [Aleph](https://github.com/lara-2-ko/aleph.koplugin) on Kobo. Browse a shelf of large PDFs offline, jump back to a reference without losing your page, then put the reader to sleep under the same sky you saw on Home.
 
 This preview targets **Kobo Clara Colour (393), firmware 4.46.23852 and KOReader v2026.07.1**. We tested the reading features on a Clara Colour development setup. The packaged preview passed installation and rollback simulations. A clean install of these exact packages on hardware is still pending.
+
+## Turn pages with a presentation remote
+
+The **Logitech Spotlight** worked in PDF and EPUB on a Clara Colour with **[Spotlight v0.6](https://github.com/Fisicas/kobo-asterism/releases/download/page-turners-v0.7/spotlight-v0.6.zip)**. The large arrow moves forward, the lower arrow goes back, and the top button toggles the frontlight.
+
+<img src="addons/page-turners/assets/kobo-spotlight-v0.6.png" width="720" alt="Illustration of a Kobo beside the Logitech Spotlight. Top button toggles the frontlight, center advances, bottom goes back.">
+
+**Test before reading.** Connect in stock Kobo first. In KOReader open **Tools (suitcase) → More tools → Bluetooth & Spotlight → Input test / Bluetooth status → Test buttons (10 s)**. Look for **Back (105)**, **Next (106)** and **Light (272)**.
+
+**Another remote?** The separate [v0.7 preview](https://github.com/Fisicas/kobo-asterism/releases/download/page-turners-v0.7/page-turners-v0.7.zip) lets you check the codes and choose the actions before enabling them. Other models still need hardware testing. Install only one version.
+
+[Installation and on-screen examples](addons/page-turners/) · [Optional swipe-down shortcut](addons/page-turners/#open-settings) · [Downloads and checksums](https://github.com/Fisicas/kobo-asterism/releases/tag/page-turners-v0.7)
 
 ## Read without status text
 

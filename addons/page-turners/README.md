@@ -1,0 +1,94 @@
+# Bluetooth page turners for KOReader on Kobo
+
+**Turn pages with a Logitech Spotlight presentation remote.** The center button advances, the bottom button goes back, and the top button switches the frontlight on or off. All three worked on a Kobo Clara Colour with Spotlight v0.6.
+
+**Connect in stock Kobo first. Test the buttons in KOReader before reading.** These are optional downloads. If you already use the working v0.6, keep it.
+
+| Choose one | Download | What to expect |
+| --- | --- | --- |
+| Logitech Spotlight | [Spotlight v0.6 ZIP](https://github.com/Fisicas/kobo-asterism/releases/download/page-turners-v0.7/spotlight-v0.6.zip) | Hardware-tested baseline. Fixed button assignments. |
+| Other Bluetooth page turners | [Page turners v0.7 ZIP](https://github.com/Fisicas/kobo-asterism/releases/download/page-turners-v0.7/page-turners-v0.7.zip) | **Preview.** Assign two or three buttons. Each must pass an on-screen test before you can enable it. Simulated tests only. |
+| Optional shortcut for either version | [Asterism Preview 5 shortcut ZIP](https://github.com/Fisicas/kobo-asterism/releases/download/page-turners-v0.7/asterism-page-turner-shortcut.zip) | Adds **Page turner** to the first swipe-down panel. Simulated tests only. |
+
+[Install](#install) · [Open settings](#open-settings) · [Read the button codes](#test-the-spotlight) · [Set up another remote](#test-another-remote) · [Troubleshooting](#if-it-doesnt-work) · [SHA-256 checksums](https://github.com/Fisicas/kobo-asterism/releases/download/page-turners-v0.7/SHA256SUMS.txt)
+
+<img src="assets/kobo-spotlight-v0.6.png" width="760" alt="Illustrated Kobo beside the Logitech Spotlight. The top button controls the frontlight, the center button turns to the next page, and the lower button returns to the previous page.">
+
+## Install
+
+You need [KOReader for Kobo](https://github.com/koreader/koreader/wiki/Installation-on-Kobo-devices) and a remote that the Kobo can connect to as an input device. Asterism is optional. The tested setup used a **Clara Colour (393), firmware 4.46.23852, KOReader v2026.07.1, Aleph 1.5.0 and Asterism**.
+
+1. Close KOReader and connect the Kobo to your computer by USB. Open the Kobo drive. Show hidden files if you can't see `.adds`.
+2. Extract **one** plugin ZIP on the computer. Both versions use the same folder name. If you already have `spotlight.koplugin`, move the old folder to a backup on your computer first. Mixing versions can leave old files behind.
+3. Copy the extracted `spotlight.koplugin` folder into `.adds/koreader/plugins/`. Check that the file is at `.adds/koreader/plugins/spotlight.koplugin/main.lua`, with only one `spotlight.koplugin` in the path.
+4. **Optional for Asterism Preview 5.** Extract the shortcut ZIP and copy only `2-zzzzzzzz-page-turner.lua` into `.adds/koreader/patches/`. Skip this if your swipe-down panel already has **Bluetooth & Spotlight**.
+5. Safely eject and unplug. In the regular Kobo interface, connect the remote under **Bluetooth**. Reuse an existing pairing. Try both directions in a stock book if supported. Launch KOReader and wake the remote with a short press.
+
+The add-on needs no firmware update, launcher replacement or changes to your library. Leave the pairing in place. Use the Kobo's own Bluetooth controls to connect.
+
+## Open settings
+
+**With the shortcut**, swipe down from the top center and tap **Page turner**. If you already have the older **Bluetooth & Spotlight** panel, select **Status** there. Either route takes you to the test controls.
+
+**Without the shortcut**, open KOReader's top menu. In Asterism Preview 5, swipe down from the top center and tap **More → KOReader**. Tap the **suitcase** icon for **Tools**, then **More tools**.
+
+| Installed version | From More tools |
+| --- | --- |
+| v0.6 | **Bluetooth & Spotlight → Input test / Bluetooth status → Test buttons (10 s)** |
+| v0.7 | **Bluetooth page turners → Test buttons → your remote** |
+
+## Test the Spotlight
+
+Start **Test buttons (10 s)**. Tap the lower arrow, the center arrow and the top pointer once each. The plugin pauses its actions during the test. At the end, watch for a short **Received** message. A two-button sequence from the hardware test looked like this.
+
+```text
+Received: Back (105), Next (106), Back (105), Next (106),
+Back (105), Next (106), Back (105)
+```
+
+The number in parentheses is the Linux button code. **Next** means forward. The pointer was confirmed separately while reading.
+
+| Spotlight button | Expected v0.6 label | What should happen in the book |
+| --- | --- | --- |
+| Lower arrow | Back (105) | Previous page |
+| Large center arrow | Next (106) | Next page |
+| Top pointer | Light (272) | Frontlight on or off |
+
+Close the menus and try one short press in a book. The v0.6 test is a check you run yourself. Its fixed mappings are active automatically in a visible book. If you see **Other**, that code has no v0.6 action.
+
+## Test another remote
+
+Use **v0.7**. It works with one selected Bluetooth input at a time. A page turner that emits arrows, Page Up/Down, volume keys, media keys or mouse buttons is a candidate. Different remotes can send different numbers.
+
+1. Open a book, choose **Test buttons** and select your remote. Only select a device you intend to use for page turning. Avoid typing during setup.
+2. Press the button you want for **Back**. Read its code, then press the same button again. Wait for the prompt to change before each press.
+3. Do the same for **Forward**. Assign a third button to **Frontlight** or tap **Skip frontlight**.
+4. Check the summary. For example, a two-button page turner might show **Back (104) · Forward (109)**. The two codes must be different and must repeat consistently. Choose **Cancel** if anything looks wrong.
+5. Tap **Enable**, close the menus and try both directions. If the Kobo reports no unique interface, enablement lasts only in that book until sleep or disconnect.
+
+An unsupported button shows its number. Duplicate or inconsistent codes require another try. A test step expires after 30 seconds of inactivity. The plugin does not turn pages during setup. Other input handlers can still respond. Avoid assigning a second plugin to the same remote.
+
+## If it doesn't work
+
+| What you see | What to try |
+| --- | --- |
+| Saved in Bluetooth, missing in KOReader | Wake the remote and allow about 30 seconds. Retry the test or tap **Refresh**. In the successful run the input first appeared 23 seconds after the book opened. A saved pairing alone cannot deliver button presses. |
+| No input after waiting | Reboot to stock Kobo and check the connection there. Keep the pairing. The add-on cannot restore a lost radio link. |
+| Input opens but no codes appear | Try a short press. A composite device may offer several entries. Test another interface belonging to that remote. v0.7 needs a Bluetooth input with distinct supported key presses on one interface. Touch-only remotes and USB receivers are outside its scope. |
+| Codes appear but pages stay put | Close dialogs and return to a book. For v0.7, complete both presses for each button and tap **Enable**. Check whether your temporary mapping expired. |
+| One press turns twice | Check for a built-in handler or another keyboard or remote plugin already handling the same device. Disable the duplicate mapping. |
+| Shortcut missing | Use the suitcase menu. Confirm the single plugin folder, restart KOReader and check that external plugins are enabled. The optional shortcut targets Preview 5. |
+
+**Returning to the regular Kobo interface.** After Bluetooth use on this MediaTek model, choose **KOReader main menu → Exit → Reboot the device** as a precaution. A warm return to Nickel has a [reported crash risk](https://github.com/koreader/koreader/issues/12739). The tested setup had a conditional reboot guard. The downloads leave the launcher untouched. Skip v0.6's experimental scan, power, reset and connect options. The successful run used passive input. v0.7 contains no radio controls.
+
+## Remove or switch versions
+
+In v0.7, choose **Disable and clear mapping** to clear the saved remote without deleting the Kobo's Bluetooth pairing. Close KOReader. Back up and remove only `.adds/koreader/plugins/spotlight.koplugin` and, if installed, the optional shortcut file. Restore your backup or install the other version. Eject safely and restart KOReader.
+
+## Testing and credits
+
+- **v0.6** passed a physical test of forward and back in PDF and EPUB, plus the frontlight in EPUB. [Baseline files and hashes](v0.6/) · [Frozen tag](https://github.com/Fisicas/kobo-asterism/tree/spotlight-v0.6/addons/page-turners/v0.6)
+- **v0.7 and the shortcut** have passed offline simulations only. Other devices, long-term battery impact and reliable sleep recovery remain unverified. The reader checks for missing inputs with bounded retries. Neither button test starts a Bluetooth scan.
+- **Privacy.** v0.6 logs input status and codes. v0.7 saves one confirmed mapping locally when a distinct identifier is available. This can include the Bluetooth address. Keep settings, captures and logs private. For a compatibility report, share the model, firmware, KOReader version and button labels with codes.
+- [Build and test instructions](DEVELOPMENT.md) · [KOReader input handling](https://github.com/koreader/koreader/blob/v2026.07.1/frontend/device/kobo/device.lua#L874-L876) · [MediaTek interface reference](https://github.com/onatbas/bluetooth.koplugin) · [OGKevin's Kobo plugin](https://github.com/OGKevin/kobo.koplugin) and [key report](https://github.com/OGKevin/kobo.koplugin/issues/242).
+- The artwork is an AI-generated illustration. This independent project has no affiliation with Logitech or Kobo. [License](../../LICENSE) · [Credits and notices](../../CREDITS.md) · [Powered by BookOrbit](https://github.com/bookorbit/bookorbit).

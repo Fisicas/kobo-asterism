@@ -5,6 +5,10 @@ each version's changes and their dates, newest first, as BookOrbit's
 ADDITIONAL_TERMS.md asks. The original notice of what Aleph is based on
 follows the list.
 
+## Optional page turners · 2026-12-21
+
+Fisicas added two alternative KOReader plugins and an optional shortcut in the Asterism quick panel. These are separate downloads. Neither the Asterism reader files nor the paired Aleph plugin changed.
+
 ## Asterism 2.0.0 Preview 5 · 2026-12-21
 
 Fisicas added clean reading defaults, local cover retention for Calibre-Web downloads and FAT timestamp handling. Cache Builder 0.2.1 recognizes both cover loader revisions. The paired Aleph plugin is unchanged.

@@ -13,6 +13,8 @@ See the [Roman image and processing credits](packs/roman-daily/IMAGE_CREDITS.md)
 
 ## Media in the README
 
+The [Kobo and Spotlight artwork](addons/page-turners/assets/kobo-spotlight-v0.6.png) is an AI-generated illustration of the tested button layout. It is independent of Kobo and Logitech. See the [page turner credits and test scope](addons/page-turners/#testing-and-credits).
+
 The Home screenshot and the right panel of the README hero show the [Carina Nebula Complex](https://science.nasa.gov/asset/roman/carina-nebula-complex/). The portrait is a crop and resize with an interface overlay. See [the full image and processing credit](packs/roman-daily/IMAGE_CREDITS.md#2-carina-nebula-complex). The two social cards use reader captures on a separately drawn star field. The series screenshots illustrate Aleph using The Expanse, Spice and Wolf and Understanding Physics. The previews are examples of the interface. The project makes no separate license grant for book artwork or agency imagery.
 
 ## External services
