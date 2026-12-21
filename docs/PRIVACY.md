@@ -3,7 +3,7 @@
 | Feature | What crosses the network | What stays on disk |
 | --- | --- | --- |
 | Desktop builder | Nothing. It reads a temporary copy of the matching Calibre database and its journal. | Cover JPEGs, identifiers, series data, lookup files and a private report. |
-| CWA refresh | The configured server receives account-authenticated catalogue, series and shelf requests. Book and remote artwork downloads are separate actions. | Account-specific snapshots, receipts and a local series projection. Remote shelves are labeled CWA. Personal KOReader collections remain separate. |
+| CWA refresh | The configured server receives account-authenticated catalogue, series and shelf requests. A successful book download can automatically request its missing thumbnail from that server. | Account-specific snapshots, receipts and a local series projection. Downloaded cover images may remain in the book’s .sdr folder after clearing caches or signing out. Remote shelves are labeled CWA. Personal KOReader collections remain separate. |
 | Network location | Off by default for a new installation. Enabling network location contacts ipwho.is, which sees the public IP. Open-Meteo receives approximate coordinates. A VPN can change the city. | A weather cache and a network comparison key. A manually chosen town can be retained as fallback. |
 | Manual weather | Open-Meteo receives the town query or weather coordinates. | Saved town, units and cached forecast. |
 | Reading and sky | No network required for cached grids, local controls, wallpaper rotation or screenshots. | Progress, screenshots, notes, selected photos, exports and private settings. |

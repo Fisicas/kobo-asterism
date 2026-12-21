@@ -6,7 +6,7 @@ using System.Text.RegularExpressions;
 namespace Asterism {
 internal sealed partial class Builder {
     const string Loader="patches/2-zzzzz-asterism-covers.lua", Grid="cache/asterism/grid10/";
-    const string LoaderSha="cb1b7781499ec9621631c9ebc7af29797cb70c161e16f778fd63422a041d78eb";
+    const string LoaderSha="61ec3d68b4dad4ff5666683ed398483c060bdcd4c83859fef3361f58ab698c18";
     string lib,root,ko,deviceId,account;
     readonly List<string> bindings=new List<string>();
     bool freshLinks;
@@ -33,13 +33,14 @@ internal sealed partial class Builder {
         string version=Util.HashFile(Util.Under(root,".kobo/version"));
         Util.Require(deviceId==null||deviceId==version,"Kobo changed during run.");deviceId=version;
         ko=Util.Under(root,".adds/koreader");
-        Util.Require(Digest(K(Loader))==
+        var loaderHash=Digest(K(Loader));
+        Util.Require(loaderHash==
 #if FIXTURE
             Util.Sha(Util.Utf.GetBytes("test-loader")),
 #else
-            LoaderSha,
+            LoaderSha || loaderHash=="cb1b7781499ec9621631c9ebc7af29797cb70c161e16f778fd63422a041d78eb",
 #endif
-            "Requires the compatible Asterism revision 10 cover loader. Check the installation first.");
+            "Requires the compatible Asterism revision 10 or 11 cover loader. Check the installation first.");
     }
     void Alias(Book b,string img){
         Util.Require(ImageName(img),"Invalid cached cover identifier.");

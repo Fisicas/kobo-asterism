@@ -1,4 +1,4 @@
-# Asterism Cache Builder 0.2.0
+# Asterism Cache Builder 0.2.1
 
 Portable, unsigned Windows x64 preview for Windows 10/11 with .NET Framework 4.8 and Windows SQLite. The executable does not install the reader extensions. It does not need a Calibre-Web password, administrator privileges or an internet connection.
 

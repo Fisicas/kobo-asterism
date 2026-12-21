@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 using System.Diagnostics;
 using System.Reflection;
 [assembly:AssemblyTitle("Asterism Cache Builder")]
-[assembly:AssemblyVersion("0.2.0.0")]
+[assembly:AssemblyVersion("0.2.1.0")]
 [assembly:AssemblyDescription("Offline thumbnail builder for Asterism grid10")]
 namespace Asterism {
 internal static class App {
@@ -29,7 +29,7 @@ internal static class App {
     public static string Execute(string lib,string device,bool apply,string report,Action<int,string> progress){
         using(var log=new StreamWriter(new FileStream(report,FileMode.CreateNew,FileAccess.Write,FileShare.Read),Util.Utf)){
             log.AutoFlush=true;
-            log.WriteLine("Asterism Cache Builder 0.2.0  |  "+DateTime.Now.ToString("s")+"  |  "+(apply?"Build and verify":"Preview"));
+            log.WriteLine("Asterism Cache Builder 0.2.1  |  "+DateTime.Now.ToString("s")+"  |  "+(apply?"Build and verify":"Preview"));
             var watch=Stopwatch.StartNew();
             try{
                 Util.Require(!String.IsNullOrWhiteSpace(lib),"Choose your Calibre folder containing metadata.db.");

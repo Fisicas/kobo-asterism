@@ -97,7 +97,7 @@ def main():
     l=LuaRuntime()
     for p in r.glob('*.lua'):l.execute('assert(loadfile(...))',p.as_posix())
     print('PASS Lua syntax',len(list(r.glob('*.lua'))))
-    for name in ('weather','navigation','reader'):
+    for name in ('weather','navigation','reader','clean_page','retention'):
         lua=LuaRuntime()
         g=lua.globals()
         g.testRoot=r.as_posix()

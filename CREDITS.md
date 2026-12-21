@@ -1,6 +1,6 @@
 # Acknowledgments and distribution notes
 
-Asterism extends [KOReader](https://github.com/koreader/koreader) and [Aleph](https://github.com/lara-2-ko/aleph.koplugin). Its weather module adapts Aleph 1.5.0. The underlying library and series views are Aleph features. Asterism contributes local caching, metadata integration and controls. Modified 2026-12-15.
+Asterism extends [KOReader](https://github.com/koreader/koreader) and [Aleph](https://github.com/lara-2-ko/aleph.koplugin). Its weather module adapts Aleph 1.5.0. The underlying library and series views are Aleph features. Asterism contributes local caching, metadata integration and controls. Modified 2026-12-21.
 
 [Powered by BookOrbit](https://github.com/bookorbit/bookorbit)
 Copyright (C) 2025-2026 neon. Additional copyright is held by the respective BookOrbit contributors.

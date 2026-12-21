@@ -68,6 +68,23 @@ local saved=read(path)
 P.invalid=not saved and lfs.attributes(path,"mode")~=nil
 P.v=saved or defaults()
 P.active=P.v.enabled=="on"
+-- Set a clean page once. Keep subsequent choices in Aleph and KOReader.
+local prefs=G_reader_settings
+if P.active and prefs and not prefs:readSetting("asterism_clean_page_v1") then
+    local aleph=prefs:readSetting("aleph") or {}
+    local footer=prefs:readSetting("footer")
+    if not footer then
+        footer=require("util").tableDeepCopy(require("apps/reader/modules/readerfooter").default_settings)
+    end
+    aleph.bookends_enabled=false
+    footer.lock_tap=true
+    footer.disable_progress_bar=true
+    prefs:saveSetting("aleph",aleph)
+    prefs:saveSetting("footer",footer)
+    prefs:saveSetting("reader_footer_mode",0)
+    prefs:saveSetting("copt_status_line",1)
+    prefs:saveSetting("asterism_clean_page_v1",true)
+end
 function P.note(text)
     UI:show(require("ui/widget/infomessage"):new{text=text,show_icon=false})
 end

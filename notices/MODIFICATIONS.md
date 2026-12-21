@@ -5,6 +5,10 @@ each version's changes and their dates, newest first, as BookOrbit's
 ADDITIONAL_TERMS.md asks. The original notice of what Aleph is based on
 follows the list.
 
+## Asterism 2.0.0 Preview 5 · 2026-12-21
+
+Fisicas added clean reading defaults, local cover retention for Calibre-Web downloads and FAT timestamp handling. Cache Builder 0.2.1 recognizes both cover loader revisions. The paired Aleph plugin is unchanged.
+
 ## Asterism extensions · 2026-12-15
 
 Asterism adapts Aleph weather for optional IP location, job scheduling, local controls and linked provider credits. Local reader patches add compact covers, study tools, a unified catalogue, navigation and synchronized wallpaper and sleep views. The Asterism distribution includes their complete Lua source. The standalone desktop builder prepares local caches. The upstream Aleph record follows.

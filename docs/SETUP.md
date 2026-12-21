@@ -29,6 +29,7 @@ For the optional separate Roman pack, extract the six original PNGs and their cr
 
 ## Update, undo or remove
 
+- On the first enabled startup after updating, the [clean page defaults](CUSTOMIZE.md#reading-page) apply once. Settings and downloaded cover files remain after removal or downgrade.
 - Keep the entire previous reader package. Preview an update from the new package with `install K:\ --previous "C:\Path\To\Previous"`. Inspect the list before adding `--apply`. Only select trusted packages. Downgrade by reversing the two packages if both support the active dependency set.
 - To remove, first return Home and sleep wallpaper settings to an image you will keep. From the installed version, use `py -3.12 -B .\scripts\manage.py remove K:\`, then add `--apply` after checking the preview. This removes verified owned files and the receipt. Empty folders may remain. It leaves Aleph, KOReader, personal settings, libraries, account information, progress, screenshots and cache data on the device.
 - If the reader cannot start, use USB mode and the same removal procedure from the PC. KOReader’s `.adds/koreader/patches/.patches_disabled` marker can temporarily suspend **all** patches at startup. Record whether that file already existed before changing anything. Restore only your own changes. Inspect any modified-file warning against a trusted backup.

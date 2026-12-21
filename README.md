@@ -4,7 +4,7 @@
 
 *Home background — [Carina Nebula Complex, NASA, STScI and Caltech/IPAC](packs/roman-daily/IMAGE_CREDITS.md).*
 
-**[Download Asterism for Kobo 2.0.0 Preview 4](https://github.com/Fisicas/kobo-asterism/releases/tag/v2.0.0-review.4)**
+**[Download Asterism for Kobo 2.0.0 Preview 5](https://github.com/Fisicas/kobo-asterism/releases/tag/v2.0.0-review.5)**
 
 Start with the reader ZIP and the [paired Aleph plugin](https://github.com/Fisicas/aleph.koplugin/tree/ccf078b6476762a6cbc07a8815b6a11c080a52ef) from the release. The Windows cache builder and the Roman image pack are optional.
 
@@ -14,9 +14,15 @@ Asterism extends [KOReader](https://github.com/koreader/koreader) and [Aleph](ht
 
 This preview targets **Kobo Clara Colour (393), firmware 4.46.23852 and KOReader v2026.07.1**. We tested the reading features on a Clara Colour development setup. The packaged preview passed installation and rollback simulations. A clean install of these exact packages on hardware is still pending.
 
-## Turn the page without opening the textbook
+## Read without status text
+
+On first use, including an upgrade, Asterism hides Aleph’s reading statistics and KOReader’s status bars. Your later choices persist. [Restore indicators or customize the page](docs/CUSTOMIZE.md#reading-page).
+
+## Browse covers without opening the textbook
 
 Connect over USB and run the Windows cache builder once. It matches editions against your own Calibre library and prepares small JPEGs for the grid. The reader loads a local index and reuses cover paths. A PDF and its workbook can keep their distinct covers even if their titles are nearly identical.
+
+For new Calibre-Web downloads in the Kobo’s CWA folder, Asterism saves available catalog artwork beside the book in its `.sdr` folder. It preserves existing custom covers. If the image is missing from the cache, Asterism asks Aleph for it while connected. Give the cover time to appear before going offline. Books without catalog artwork can still display a title tile.
 
 The compact grid uses images up to 320 pixels on their longest edge. Full artwork stays available for detail views. When a cached image fails, the reader tries another local image or displays a title. It avoids opening the book to draw the tile. A repeat build checks for changes and can repair a damaged thumbnail.
 
@@ -47,4 +53,4 @@ The Windows tool needs a matching local Calibre database. The paired Aleph fork 
 
 ## Credits
 
-Independent project. Aleph and KOReader supply the reader, underlying catalogue, layouts and many screens shown here. [Powered by BookOrbit](https://github.com/bookorbit/bookorbit). This is a modified version of BookOrbit and is not an official BookOrbit release. Modified 2026-12-15. See [licensing and image credits](CREDITS.md), [changes](CHANGELOG.md) and [known limitations](NEXT.md).
+Independent project. Aleph and KOReader supply the reader, underlying catalogue, layouts and many screens shown here. [Powered by BookOrbit](https://github.com/bookorbit/bookorbit). This is a modified version of BookOrbit and is not an official BookOrbit release. Modified 2026-12-21. See [licensing and image credits](CREDITS.md), [changes](CHANGELOG.md) and [known limitations](NEXT.md).

@@ -1,5 +1,11 @@
 # Change record
 
+## 2.0.0-review.5 · 2026-12-21
+
+Hide Aleph’s book margins and KOReader’s status bars once on first use or upgrade. Later reading preferences persist.
+
+New Calibre-Web downloads keep available artwork beside the book for offline reading. Asterism preserves custom covers and accounts for two-second timestamp precision on FAT storage. The Windows cache builder accepts both revision 10 and revision 11 cover loaders.
+
 ## 2.0.0-review.4 · 2026-12-15
 
 Detect two overlapping upper contacts even if the reader assigns different touch slots. Return on the first lift using the same close path as Return to menu. A hold, pinch or active dialog cancels the shortcut. The lower screenshot gesture is unchanged.

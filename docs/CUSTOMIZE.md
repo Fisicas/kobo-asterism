@@ -1,5 +1,11 @@
 # Make it yours
 
+## Reading page
+
+The first enabled startup with Preview 5 turns off Aleph’s top and bottom statistics, hides and locks the KOReader footer, hides its progress bar and sets the default alternative status bar to off. This also applies to upgrades. Saved settings for individual books can still override the alternative bar.
+
+To bring back reading estimates, open Aleph’s **Book margins (top and bottom stats)** and enable the indicators you want. For KOReader’s own footer, clear **Lock status bar** in the status bar menu, choose the items you want and tap the bottom of the page. You can also enable the progress bar separately. These choices survive restarts and removal of Asterism.
+
 ## Start with your own Home
 
 Open **Asterism → Layouts and modules** from the top panel. Current uses your saved Aleph pages. To edit widgets, choose Current and disable the widget filters first. Add a second page in Aleph, place the light controls there, and swipe across Home to compare pages. Check portrait and landscape independently.

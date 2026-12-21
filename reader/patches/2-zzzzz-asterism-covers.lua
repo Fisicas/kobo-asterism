@@ -1,4 +1,4 @@
--- Asterism 1.9.0 optional cover cache, revision 10. No background work.
+-- Asterism 1.9.0 optional cover cache, revision 11. Retain downloaded covers.
 local P=package.loaded.asterism
 if not (P and P.active and P.study and P.on) then return end
 local fs=require("libs/libkoreader-lfs")
@@ -64,47 +64,87 @@ local function install()
         if valid(id) then return bind(id,img,key) end
         byKey[key]=false
     end
-    -- The lookup is local to this installation. No title-based matches.
-    local function remember(path,id)
-        if not (id and ours(path))then return end
+    -- Keep the original image bytes outside both disposable caches.
+    local function retain(path,source)
+        local docs=require("docsettings")
+        if docs:findCustomCoverFile(path) then return true end
+        local data=P.study.read(source,8388608)
+        if not data then return end
+        local ext
+        if data:sub(1,2)=="\255\216" and data:sub(-2)=="\255\217" then ext="jpg"
+        elseif data:sub(1,8)=="\137PNG\r\n\26\n" then ext="png"
+        elseif data:sub(1,4)=="RIFF" and data:sub(9,12)=="WEBP" then ext="webp"
+        elseif data:sub(1,4)=="GIF8" then ext="gif"
+        else return end
+        local image=require("ui/renderimage"):renderImageData(data,#data,false,64,64)
+        if not image then return end
+        image:free()
+        local side=docs:getSidecarDir(path,"doc")
+        if side and side~="" and P.study.dir(side) and not docs:findCustomCoverFile(path) then
+            return P.study.write(side.."/cover."..ext,data,false)
+        end
+    end
+    local function scope()return CW.rootURL(),CW.config().user end
+    local entries=setmetatable({},{__mode="kv"})
+    local function remember(path,id,file,url,user)
+        local server,owner=scope()
+        if server~=url or owner~=user then return end
         local a=fs.attributes(path)
-        local key=a and token(path,a.modification,a.size)
-        if not key then return end
+        if not a or a.mode~="file" or a.size<=0 then return end
         load()
-        local row=ids[id]
-        if not row then
-            -- Only a new catalog addition needs this one-time offline lookup.
-            local catalog=require("aleph_file").read(cweb.."catalogue.lua")
-            catalog=catalog and (catalog.catalogue or catalog)
-            if not catalog or not catalog.books then return end
-            require("aleph_cweb_library")._unpackOnRead(catalog)
-            for _,e in ipairs(catalog.books)do
-                if valid(e.uuid)==id then
-                    local path=original(e)
-                    if path then row=bind(id,path:match("(%x+%.img)$"))end
-                    break
-                end
+        local entry=entries[file]
+        if not entry or valid(entry.uuid)~=id then
+            entry=nil
+            for _,e in ipairs(require("aleph_cweb_library").entries() or {})do
+                if valid(e.uuid)==id then entry=e;break end
             end
         end
-        if not row then return end
-        byKey[key]=row
-        local sub=dir.."imports"
-        if P.study.dir(sub) then
-            local img=row.catalog and row.catalog:match("(%x+%.img)$") or "-"
-            P.study.write(sub.."/"..key..".txt",id.."\t"..img,true)
+        local function attempt(left)
+            local now,account=scope()
+            if not enabled() or now~=url or account~=user then return end
+            local cur=fs.attributes(path)
+            if not cur or cur.size~=a.size or math.floor(cur.modification/2)~=math.floor(a.modification/2) then return end
+            local source=entry and original(entry)
+            local row=ids[id]
+            if source then row=bind(id,source:match("(%x+%.img)$")) end
+            if row then
+                local sub=dir.."imports"
+                local img=row.catalog and row.catalog:match("(%x+%.img)$") or "-"
+                local function link(stamp)
+                    local key=token(path,stamp,a.size)
+                    byKey[key]=row
+                    if P.study.dir(sub) then P.study.write(sub.."/"..key..".txt",id.."\t"..img,true) end
+                end
+                -- FAT drops the low second on remount. Keep both exact keys.
+                link(a.modification)
+                if a.modification%2==1 then link(a.modification-1) end
+            end
+            source=CW.coverFile(entry or {uuid=id})
+            if source then
+                if not retain(path,source) then require("logger").warn("Asterism: cover could not be retained") end
+                return
+            end
+            if require("docsettings"):findCustomCoverFile(path) then return end
+            if left<=0 or not entry or not entry.thumb or not CW.online() then return end
+            -- Aleph serializes cover jobs. Recheck its cache while another batch is busy.
+            local function retry(done)
+                if not pcall(attempt,done and 0 or left-1) then require("logger").warn("Asterism: cover retry failed") end
+            end
+            if not CW.covers({entry},function()retry(true)end,true) and CW.coversBusy() then
+                require("ui/uimanager"):scheduleIn(2,retry)
+            end
         end
+        attempt(61)
     end
     function CW.download(file,path,cb,expect)
         local id=valid(expect and expect.uuid)
-        local function scope()return CW.rootURL(),CW.config().user end
         if not (enabled() and id and ours(path))then return download(file,path,cb,expect)end
         local url,user=scope()
         return download(file,path,function(ok,why,code)
             if ok and why~="unchecked" and why~="already" and enabled() then
-                pcall(function()
-                    local now,account=scope()
-                    if now==url and account==user then remember(path,id) end
-                end)
+                if not pcall(remember,path,id,file,url,user) then
+                    require("logger").warn("Asterism: cover retention failed")
+                end
             end
             return cb(ok,why,code)
         end,expect)
@@ -117,6 +157,9 @@ local function install()
         return small(row)
     end
     function CW.coverFile(e)
+        if e and valid(e.uuid) then
+            for _,file in ipairs(e.files or {})do entries[file]=e end
+        end
         local path=original(e)
         if not enabled()then return path end
         if path and not failed[path]then return path end
