@@ -1,0 +1,24 @@
+--- a/koreader.sh
++++ b/koreader.sh
+@@ -19,6 +19,8 @@
+     chmod 777 "/tmp/koreader.sh"
+     exec "/tmp/koreader.sh" "$@"
+ fi
++
++export SPOTLIGHT_EXIT_GUARD=v02
+ 
+ # Attempt to switch to a sensible CPUFreq governor when that's not already the case...
+ # Swap every CPU at once if available
+@@ -627,7 +629,11 @@
+         # NOTE: Leave DVFS alone, it'll be handled by Nickel if necessary.
+     fi
+ 
+-    if [ "${VIA_NICKEL}" = "true" ]; then
++    # Spotlight v02: do not reinitialize MediaTek Bluetooth through a warm Nickel start.
++    if [ -f /tmp/spotlight-v02-used ]; then
++        sync
++        /sbin/reboot
++    elif [ "${VIA_NICKEL}" = "true" ]; then
+         if [ "${FROM_KFMON}" = "true" ]; then
+             # KFMon is the only launcher that has a toggle to either reboot or restart Nickel on exit
+             if grep -q "reboot_on_exit=false" "/mnt/onboard/.adds/kfmon/config/koreader.ini" 2>/dev/null; then
