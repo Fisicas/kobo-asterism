@@ -31,7 +31,7 @@ def test_device(kr,aleph,sky):
         initial=snapshot()
         op=lambda:m.plan(d,'install',sky=sky)
         changes=op()
-        assert initial==snapshot() and len(changes)==(31 if sky else 25)
+        assert initial==snapshot() and len(changes)==(32 if sky else 26)
         file=ko/'plugins/aleph.koplugin/aleph_missing_covers.lua'
         original=file.read_bytes()
         file.unlink()
@@ -93,6 +93,9 @@ def main():
     if not __debug__:raise RuntimeError('Run without optimization')
     from lupa.luajit21 import LuaRuntime
     kr=args.koreader.resolve()
+    import subprocess
+    subprocess.run([sys.executable, "-X", "utf8", "-B", str(root/"tests/touch.py")],
+                   env={**os.environ, "KOREADER_TEST_ROOT": str(kr)}, check=True)
     r=root/'reader/patches'
     l=LuaRuntime()
     for p in r.glob('*.lua'):l.execute('assert(loadfile(...))',p.as_posix())

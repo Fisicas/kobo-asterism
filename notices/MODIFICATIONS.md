@@ -5,6 +5,10 @@ each version's changes and their dates, newest first, as BookOrbit's
 ADDITIONAL_TERMS.md asks. The original notice of what Aleph is based on
 follows the list.
 
+## Asterism Preview 6 and Spotlight v0.10 · 2026-12-22
+
+Fisicas separated the Center pull-down gesture from side lighting controls in books and Unified library, and added four portrait guides. The optional Logitech Spotlight plugin adds brightness steps, chapter and list jumps, paired buttons and temporary HID++ reporting. The paired Aleph revision, earlier remote plugins, cover loader and cache builder source stay unchanged.
+
 ## Optional page turners · 2026-12-21
 
 Fisicas added two alternative KOReader plugins and an optional shortcut in the Asterism quick panel. These are separate downloads. Neither the Asterism reader files nor the paired Aleph plugin changed.

@@ -10,7 +10,7 @@ repo = addon.parents[1]
 
 
 def shortcut(kr):
-    """Run Preview 5's real panel and navigation fixture with the extra patch loaded."""
+    """Run the reader panel and navigation fixture with the extra patch loaded."""
     lua = LuaRuntime()
     g = lua.globals()
     g.testRoot = (repo / "reader/patches").as_posix()
@@ -54,7 +54,7 @@ assert(hits==3 and closing==6 and top()==reader)
 ui:close(reader)
 closing=0 -- start the original fixture's independent counter
 reader.spotlight=nil
-print("PASS Preview 5 shortcut, single registration, More, Back, suspend and missing plugin")
+print("PASS Asterism shortcut, single registration, More, Back, suspend and missing plugin")
 """ + before)
     lua.execute(source)
 
@@ -73,9 +73,14 @@ def main():
         lua.execute("assert(loadfile(...))", path.as_posix())
     lua.execute((tests / "turners.lua").read_text("utf8"))
     if args.koreader:
+        import os, subprocess, sys
         shortcut(args.koreader)
+        env = {**os.environ, "KOREADER_TEST_ROOT": str(args.koreader.resolve())}
+        for name in ("check", "test_light", "test_handoff", "verify", "test_bus", "test_remote", "test_hid", "test_recovery"):
+            path = addon / "v0.10/tests" / (name + ".py")
+            subprocess.run([sys.executable, "-X", "utf8", "-B", str(path)], env=env, check=True)
     else:
-        print("SKIP Preview 5 navigation integration (supply --koreader)")
+        print("SKIP shortcut and Spotlight v0.10 tests (supply --koreader)")
 
 
 if __name__ == "__main__":

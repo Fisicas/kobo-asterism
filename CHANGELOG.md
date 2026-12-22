@@ -1,5 +1,9 @@
 # Change record
 
+## 2.0.0-review.6 and Spotlight v0.10 · 2026-12-22
+
+Fisicas separated the Center pull-down gesture from side lighting controls in books and Unified library, and added four portrait guides. The optional Logitech Spotlight plugin adds brightness steps, chapter and list jumps, paired buttons and temporary HID++ reporting. The paired Aleph revision, earlier remote plugins, cover loader and cache builder source stay unchanged.
+
 ## Optional Bluetooth page turners · 2026-12-21
 
 [Spotlight v0.6](addons/page-turners/v0.6/) preserves the three plugin files tested on a Clara Colour. [Page turners v0.7](addons/page-turners/) adds a two-press setup for other connected Bluetooth remotes. A separate Preview 5 shortcut opens the button test settings from the swipe-down panel. The v0.7 plugin and shortcut have passed simulations only. The Asterism reader and paired Aleph release are unchanged.

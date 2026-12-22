@@ -20,6 +20,14 @@ The packager checks [v0.6 file hashes](v0.6/), reads a fixed list of files from 
 - [Exit guard](reference/exit-guard.patch) is a historical source diff against the [v2026.07.1 Kobo launcher](https://github.com/koreader/koreader/blob/v2026.07.1/platform/kobo/koreader.sh). Its original LF file has SHA-256 `bb33c29c88ed982f2b7a8620ad0d3dbb42973693319be2b1961c70decde7c3b8`. Applying the diff in an isolated LF checkout with Git line-ending conversion off reproduced `aab2d4b398b5f5bb7a8dc33aa9d9a1844d0a16fd4eea81b12a2f3566441dfaaa`. Windows CRLF conversion changes this result. Keep that diff out of the plugin packages and leave the device launcher alone.
 - The v0.6 MediaTek D-Bus destination, object paths, service methods and fields were informed by [onatbas/bluetooth.koplugin](https://github.com/onatbas/bluetooth.koplugin/blob/main/main.lua) (reviewed blob `91570782bdaa8687172c670f1170c6a48307afbb`) and [OGKevin's MediaTek adapter](https://github.com/OGKevin/kobo.koplugin/blob/main/src/lib/bluetooth/adapters/mtk_adapter.lua). [Report 242](https://github.com/OGKevin/kobo.koplugin/issues/242) suggested handling up and down. The observed Spotlight page codes were 105 and 106.
 
+## Spotlight v0.10
+
+The tests use the KOReader power and chapter handlers, the paired Aleph browser and the managed Unified library patch. The suite simulates unavailable or delayed native reports, partial setup, single and paired controls, a passive test, reader handoff and suspend. Supply the complete KOReader tree with Aleph to run these checks.
+
+The listener verifies the SPOTLIGHT input name. Its separate HID++ path checks the Linux Bluetooth bus, Logitech vendor ID and B503 or B506 product ID before requesting temporary reporting of long presses. It releases the flags it enabled on normal shutdown. One automatic retry covers missing controls. Further attempts require activity or a new session. No persistent button remapping or motion stream is requested.
+
+Protocol references include [Projecteur event handling](https://github.com/gbin/Projecteur/blob/develop/src/spotlight.cc), [Bluetooth report setup](https://github.com/gbin/Projecteur/blob/develop/src/device-hidpp.cc), [Solaar control names](https://github.com/pwr-Solaar/Solaar/blob/master/lib/logitech_receiver/special_keys.py) and [reporting flags](https://github.com/pwr-Solaar/Solaar/blob/master/lib/logitech_receiver/hidpp20.py).
+
 ## Physical acceptance for a new model
 
 Record the reader model, firmware, KOReader and add-on versions. Confirm stock connectivity, test each intended button twice and compare numeric codes. Check single-step movement in both directions, optional light toggle, an open menu, suspend and wake, disconnect, reconnect and removal. Record failures as well as successes. Keep addresses and raw settings or logs private.

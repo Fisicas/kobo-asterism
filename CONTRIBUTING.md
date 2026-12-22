@@ -10,6 +10,8 @@ py -3.12 -B tests/check.py --koreader ..\koreader --aleph ..\aleph.koplugin
 
 Add `--sky ..\roman-daily` to check the optional image pack. Tests operate on generated readers. No USB drive, credentials, personal EPUBs, database or live network is required. With the builder compiled, run `py -3.12 -B scripts/package.py ..\output` from a clean Git checkout. The output directory must be new. Pass `--sky` separately to include the verified pack. Never pack a device tree.
 
+The [page-turner test and build commands](addons/page-turners/DEVELOPMENT.md) use the same KOReader tree. Generate the four reference diagrams with Python 3.12, Pillow 12.3.0 and Segoe UI on Windows using python scripts/render_maps.py. The diagram labels follow the menu order. Existing image filenames remain stable for incoming links.
+
 ## Architecture
 
 - KOReader loads numbered Lua patches in order. `2-asterism.lua` establishes shared preferences and module gates. Helper files without a numeric prefix are loaded on demand. Runtime code is maintained directly in `reader/patches`.

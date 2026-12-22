@@ -237,6 +237,30 @@ checkCapture(0,chip)
 press("Back");drain();press("Screenshot")
 checkCapture(1,browser)
 assert(not P.panel and closing==3)
+do
+    local oldmenu, oldattrs, oldviewer = P.menu, lfs.attributes, L["ui/widget/imageviewer"]
+    local items
+    function P.menu(_,label,opts) assert(label=="Tap maps · portrait");items=opts end
+    function lfs.attributes(file,key)
+        if key=="size" and file:match("asterism%-maps%-r17") then return 1024 end
+        return oldattrs(file,key)
+    end
+    L["ui/widget/imageviewer"]={new=function(_,args) return args end}
+    edge("south");press("More");drain();press("Tap maps");drain()
+    assert(#items==4 and not P.panel)
+    local labels={"01 - Single taps","02 - Touch and hold","03 - Two fingers","04 - Swipes"}
+    local maps={"02 - Reader taps","04 - Touch and hold","01 - Two thumbs","03 - Swipes"}
+    for i,item in ipairs(items) do
+        assert(item[1]==labels[i])
+        item[2]()
+        local viewer=top()
+        assert(viewer.file==P.root.."/data/asterism-maps-r17/"..maps[i]..".png")
+        assert(viewer.modal and viewer.fullscreen and not viewer.with_title_bar)
+        ui:close(viewer)
+    end
+    P.menu,lfs.attributes,L["ui/widget/imageviewer"]=oldmenu,oldattrs,oldviewer
+    print("PASS four Tap maps, order, file selection and fullscreen viewer")
+end
 edge("south");press("↑ Close");assert(top()==browser and not P.panel)
 edge("south");edge("north");assert(top()==browser and not P.panel)
 edge("south");send{ges="tap",outside=true};assert(top()==browser and not P.panel)

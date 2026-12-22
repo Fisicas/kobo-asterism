@@ -435,7 +435,9 @@ local function show(browser)
     if P and P.hitSwipe and page.handleEvent then
         local inherited=page.handleEvent
         function page:handleEvent(e)
-            if P.hitSwipe(e) and UI:getTopmostVisibleWidget()==self and pcall(P.quick,browser,nil,self) then return true end
+            if P.routeTouch then
+                if P.routeTouch(self,e,browser,nil,self) then return true end
+            elseif P.hitSwipe(e) and UI:getTopmostVisibleWidget()==self and pcall(P.quick,browser,nil,self) then return true end
             return inherited(self,e)
         end
     end

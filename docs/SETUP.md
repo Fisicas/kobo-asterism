@@ -1,6 +1,6 @@
 # Install and recover
 
-This is a local review build. Test with a spare setup first. Do not point this installer at an earlier private prototype. It deliberately refuses unmanaged files, including matching copies. Keep a known working backup and disconnect safely after all USB writes finish.
+This is Asterism 2.0.0 Preview 6. Test with a spare setup first. Do not point this installer at an earlier private prototype. It deliberately refuses unmanaged files, including matching copies. Keep a known working backup and disconnect safely after all USB writes finish.
 
 | Dependency | Reviewed combination |
 | --- | --- |
@@ -22,12 +22,14 @@ py -3.12 -B .\scripts\manage.py install K:\
 py -3.12 -B .\scripts\manage.py install K:\ --apply
 ```
 
-For the optional separate Roman pack, extract the six original PNGs and their credits together. Add `--sky "C:\Path\To\Roman"` to both commands, pointing to the directory containing the PNGs. Expected fresh previews list 25 files without the pack or 31 with it, including the receipt. Never continue after a mismatch.
+For the optional separate Roman pack, extract the six original PNGs and their credits together. Add `--sky "C:\Path\To\Roman"` to both commands, pointing to the directory containing the PNGs. Expected fresh previews list 26 files without the pack or 32 with it, including the receipt. Never continue after a mismatch.
 
 4. Preview again. Expect zero changes. Safely eject when ready and restart KOReader. Open Aleph and swipe down from the top center. Try **Asterism** and **Return to menu** with Wi-Fi off. [Set up gestures, art and layouts](CUSTOMIZE.md).
 5. Optional Calibre-Web setup uses your own read/download account. Configure Aleph with a server root ending in `/opds` and use `/mnt/onboard/CWA` as the download directory. Refresh the catalogue and local index. Open **More → Library** from the pull-down panel once with that account. This initializes a private scope identifier without asking the desktop tool for credentials. [Build covers](../tools/cache-builder/README.md) and check the result offline.
 
 ## Update, undo or remove
+
+Upgrading from Preview 5 changes three reader patches, replaces three diagrams, adds a hold diagram and updates one receipt. Keep the same Aleph build. The [optional Spotlight plugin and panel shortcut](../addons/page-turners/#install) have separate installation and removal steps.
 
 - On the first enabled startup after updating, the [clean page defaults](CUSTOMIZE.md#reading-page) apply once. Settings and downloaded cover files remain after removal or downgrade.
 - Keep the entire previous reader package. Preview an update from the new package with `install K:\ --previous "C:\Path\To\Previous"`. Inspect the list before adding `--apply`. Only select trusted packages. Downgrade by reversing the two packages if both support the active dependency set.

@@ -29,13 +29,6 @@ For personal images place a PNG or JPEG under `Wallpapers` at the reader root. U
 
 Open two local books and pin one reference in Study. Enable the recent references row in the reader controls. Open a PDF, swipe down and select the other book. Return and confirm your saved position before testing a preset. Preview the crop and zoom on an equation, then check that the clip includes its labels and units. Treat clips and notes as private files.
 
-| Gesture | Action |
-| --- | --- |
-| Swipe down from the top center | Quick panel. Swipe up or tap Close to dismiss. |
-| Touch opposite halves of the top quarter together. Lift without dragging or holding | Close the book normally and return to the last Home page in the session. |
-| Touch opposite halves of the bottom third together | Screenshot. The first overlap takes precedence over a pinch. |
-| Start a pinch in the middle band | Avoid triggering either shortcut. |
+[Single taps](CONTROLS.md#single-taps) · [Touch and hold](CONTROLS.md#touch-and-hold) · [Two fingers](CONTROLS.md#two-fingers) · [Swipes](CONTROLS.md#one-finger-swipes)
 
-Use **More → Tap maps** for the reference portrait zones. These illustrate the tested layout. Reader mode, links and custom mappings can take priority. The capture command uses the `Screenshots` directory at the storage root. Set KOReader's screenshot directory there as well for its native command.
-
-[Two thumbs](../reader/data/asterism-maps-r17/01%20-%20Two%20thumbs.png) · [Reading taps](../reader/data/asterism-maps-r17/02%20-%20Reader%20taps.png) · [Swipes](../reader/data/asterism-maps-r17/03%20-%20Swipes.png)
+Use **More → Tap maps** for four offline portrait guides. The screenshot command uses the **Screenshots** directory at the storage root. Set KOReader's screenshot directory there too for its native command. [Optional Spotlight controls](../addons/page-turners/#spotlight-v010-controls).

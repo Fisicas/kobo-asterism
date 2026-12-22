@@ -1,5 +1,5 @@
 {
-  "version": "2.0.0-review.5",
+  "version": "2.0.0-review.6",
   "device": "393",
   "firmware": "4.46.23852",
   "koreader": "v2026.07.1",
@@ -28,17 +28,18 @@
     "plugins/aleph.koplugin/aleph_missing_covers.lua": "9208b7b38430d18133d76ddd9ef5d42da96d37fff392b1b35ac1d20db0cb66d5"
   },
   "files": {
-    "data/asterism-maps-r17/01 - Two thumbs.png": "bd8411e0630389b9870600dc8e77cec75d2b773c2a125f46fb93f3ee76d207ee",
-    "data/asterism-maps-r17/02 - Reader taps.png": "ededaaacf996783958a5ee606b01196fad96b4f68b467e2d2b8fb8dc108716df",
-    "data/asterism-maps-r17/03 - Swipes.png": "2211be73985f7b60007d9beb3c953e64768fec5c55029b0328091643e16ed29f",
+    "data/asterism-maps-r17/01 - Two thumbs.png": "2019ceaeeff5a23d03c69a175426fa18fac05dd5d3b46f88c6a0c379ba02f625",
+    "data/asterism-maps-r17/02 - Reader taps.png": "d5b9d062da1f0bd44091dfdeae1d28bf95dad994b1d3461dc4de346cb86273a3",
+    "data/asterism-maps-r17/03 - Swipes.png": "a0749179b2bbd35068611a718d1ab7112fb3cc3c016589186d2ed3e93f3b8eeb",
+    "data/asterism-maps-r17/04 - Touch and hold.png": "0a174ee2d06a07acc554a97720e8f2a82ed7dca0242c6df3d52049385c34937e",
     "patches/2-asterism.lua": "0f000eee00a3b952bf328ae8840ea08f0e1a2fbd472eb8227e2249ec701d9289",
     "patches/2-roman-daily.lua": "9e7f0ea5bc0da6a772d44899438008278c525f9c5612e0b0edd96d9c57ae8080",
     "patches/2-zz-clara-options.lua": "c80ffc98338b40f92b929bd6ad93566bf838e9f1afff9d46fd7e7131e21583df",
     "patches/2-zzz-asterism-files.lua": "bff99be04bb812fcf46f2dfcdd9ea22e0c0acfd08e552e0b129997f22aa75ff9",
-    "patches/2-zzzz-asterism-library.lua": "820a8e1e4595199b949564d281e8d35d8d07af8a7e323fbd120c33ac2a101fa0",
+    "patches/2-zzzz-asterism-library.lua": "f63f99fa945cc4f4184f4f4d6a19377451de9435f5380d5bc279fb6aba98f41e",
     "patches/2-zzzzz-asterism-covers.lua": "61ec3d68b4dad4ff5666683ed398483c060bdcd4c83859fef3361f58ab698c18",
     "patches/2-zzzzzz-asterism-series.lua": "daa20515c4ea3de90ee265486ac94b4342dabddf09021ea2c1213527a95bef40",
-    "patches/2-zzzzzzz-asterism-cwa.lua": "04afd7f64f7a12a10dc850c4438679bb3f582abf931e57f9338ef07dafc082da",
+    "patches/2-zzzzzzz-asterism-cwa.lua": "36fdd05e2578e25b96344746cd1742a01326fab2456e0144a4290d34786757ec",
     "patches/asterism-exchange.lua": "09018b442df6f0d49132c21350f638f55de85af07f3ff9ea337a12e3ebb2ce1d",
     "patches/asterism-fields.lua": "8e556a099780000ffbad449a2a96e2aa020b4feb9ba6352a773851d8dba34ee7",
     "patches/asterism-figures.lua": "733f94241baaa97d29fe916356b01b865042f29e8789c197d43769852d99276b",
@@ -50,7 +51,7 @@
     "patches/asterism-sky.lua": "d9cb670945744316f6e7f751b40323f1dcfb060acc1444abbe5e4780b15221cd",
     "patches/asterism-study.lua": "d0813b6709cdc30c780879bbe5b43a730f130e20c164741f48176cb7dc32ea47",
     "patches/asterism-suite.lua": "837132db2ef5fbd533e81c962a54aca248a77e22d6059dc93cdf1dd56292d7e9",
-    "patches/asterism-tools.lua": "c1748be0901d173331f406aed8dbb994e9425a5b73265d74ed4cc8369a59009f",
+    "patches/asterism-tools.lua": "7f2023a53b62991b7453cad02f42a032bbbf5bee6a79b7e17d256ebdcc99db12",
     "patches/asterism-weather.lua": "d48ac81e81acbbfd040fa98549c6706e9ba8ae1ec0567972cad6f3b01befe557"
   }
 }

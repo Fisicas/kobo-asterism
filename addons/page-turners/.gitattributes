@@ -3,3 +3,6 @@ v0.6/spotlight.koplugin/*.lua -text
 v0.6/spotlight.koplugin/main.lua whitespace=-blank-at-eof
 # Unified diffs use one space for unchanged blank context lines.
 reference/exit-guard.patch whitespace=-blank-at-eol
+
+# Preserve the verified Spotlight v0.10 plugin bytes.
+v0.10/spotlight.koplugin/*.lua -text whitespace=cr-at-eol,-blank-at-eof

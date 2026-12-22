@@ -4,13 +4,13 @@
 
 *Home background — [Carina Nebula Complex, NASA, STScI and Caltech/IPAC](packs/roman-daily/IMAGE_CREDITS.md).*
 
-**[Download Asterism for Kobo 2.0.0 Preview 5](https://github.com/Fisicas/kobo-asterism/releases/tag/v2.0.0-review.5)**
+**[Download Asterism for Kobo 2.0.0 Preview 6](https://github.com/Fisicas/kobo-asterism/releases/tag/v2.0.0-review.6)**
 
 Start with the reader ZIP and the [paired Aleph plugin](https://github.com/Fisicas/aleph.koplugin/tree/ccf078b6476762a6cbc07a8815b6a11c080a52ef) from the release. The Windows cache builder and the Roman image pack are optional.
 
 [Check compatibility](docs/SETUP.md) · [Prepare covers](tools/cache-builder/README.md) · [Customize](docs/CUSTOMIZE.md) · [Build and test](CONTRIBUTING.md)
 
-**[Optional Bluetooth page turners](addons/page-turners/)** · Use a Logitech Spotlight to turn pages and toggle the frontlight. Other remotes can try the button test in the v0.7 preview.
+**[Touch maps](docs/CONTROLS.md)** · [Single taps](docs/CONTROLS.md#single-taps) · [Touch and hold](docs/CONTROLS.md#touch-and-hold) · [Two fingers](docs/CONTROLS.md#two-fingers) · [Swipes](docs/CONTROLS.md#one-finger-swipes)
 
 Asterism extends [KOReader](https://github.com/koreader/koreader) and [Aleph](https://github.com/lara-2-ko/aleph.koplugin) on Kobo. Browse a shelf of large PDFs offline, jump back to a reference without losing your page, then put the reader to sleep under the same sky you saw on Home.
 
@@ -18,15 +18,26 @@ This preview targets **Kobo Clara Colour (393), firmware 4.46.23852 and KOReader
 
 ## Turn pages with a presentation remote
 
-The **Logitech Spotlight** worked in PDF and EPUB on a Clara Colour with **[Spotlight v0.6](https://github.com/Fisicas/kobo-asterism/releases/download/page-turners-v0.7/spotlight-v0.6.zip)**. The large arrow moves forward, the lower arrow goes back, and the top button toggles the frontlight.
+[![Kobo displaying A Journey to the Moon beside a Logitech Spotlight with Frontlight, Next page and Previous page marked](addons/page-turners/assets/kobo-spotlight-v0.6.png)](addons/page-turners/)
 
-<img src="addons/page-turners/assets/kobo-spotlight-v0.6.png" width="720" alt="Illustration of a Kobo beside the Logitech Spotlight. Top button toggles the frontlight, center advances, bottom goes back.">
+*The original Spotlight v0.6 illustration shows the button layout. In v0.10, tap the top button for 10-point brightness steps or hold it for off or full brightness.*
 
-**Test before reading.** Connect in stock Kobo first. In KOReader open **Tools (suitcase) → More tools → Bluetooth & Spotlight → Input test / Bluetooth status → Test buttons (10 s)**. Look for **Back (105)**, **Next (106)** and **Light (272)**.
+**[Download Spotlight v0.10](https://github.com/Fisicas/kobo-asterism/releases/download/v2.0.0-review.6/spotlight-v0.10.zip)** · [Install and test](addons/page-turners/#install) · [All button combinations](addons/page-turners/#spotlight-v010-controls)
 
-**Another remote?** The separate [v0.7 preview](https://github.com/Fisicas/kobo-asterism/releases/download/page-turners-v0.7/page-turners-v0.7.zip) lets you check the codes and choose the actions before enabling them. Other models still need hardware testing. Install only one version.
+Tap the center arrow to advance or the lower arrow to go back. Hold either arrow to jump between chapters or to the end or beginning of a list. Hold **Top + Next** for downloaded books or **Next + Back** for Aleph Home.
 
-[Installation and on-screen examples](addons/page-turners/) · [Optional swipe-down shortcut](addons/page-turners/#open-settings) · [Downloads and checksums](https://github.com/Fisicas/kobo-asterism/releases/tag/page-turners-v0.7)
+Connect in stock Kobo first. Install one page turner at a time. [Other Bluetooth remotes](addons/page-turners/#test-another-remote) can use the separate v0.7 preview.
+
+## Find the right gesture
+
+Open **More → Tap maps** on the reader or select a guide below. A quick tap at the top opens KOReader. A downward swipe from the top center opens Asterism.
+
+<p align="center">
+  <a href="docs/CONTROLS.md#single-taps"><img src="reader/data/asterism-maps-r17/02%20-%20Reader%20taps.png" width="23%" alt="Single taps"></a>
+  <a href="docs/CONTROLS.md#touch-and-hold"><img src="reader/data/asterism-maps-r17/04%20-%20Touch%20and%20hold.png" width="23%" alt="Touch and hold"></a>
+  <a href="docs/CONTROLS.md#two-fingers"><img src="reader/data/asterism-maps-r17/01%20-%20Two%20thumbs.png" width="23%" alt="Two fingers"></a>
+  <a href="docs/CONTROLS.md#one-finger-swipes"><img src="reader/data/asterism-maps-r17/03%20-%20Swipes.png" width="23%" alt="One-finger swipes"></a>
+</p>
 
 ## Read without status text
 
@@ -67,4 +78,4 @@ The Windows tool needs a matching local Calibre database. The paired Aleph fork 
 
 ## Credits
 
-Independent project. Aleph and KOReader supply the reader, underlying catalogue, layouts and many screens shown here. [Powered by BookOrbit](https://github.com/bookorbit/bookorbit). This is a modified version of BookOrbit and is not an official BookOrbit release. Modified 2026-12-21. See [licensing and image credits](CREDITS.md), [changes](CHANGELOG.md) and [known limitations](NEXT.md).
+Independent project. Aleph and KOReader supply the reader, underlying catalogue, layouts and many screens shown here. [Powered by BookOrbit](https://github.com/bookorbit/bookorbit). This is a modified version of BookOrbit and is not an official BookOrbit release. Modified 2026-12-22. See [licensing and image credits](CREDITS.md), [changes](CHANGELOG.md) and [known limitations](NEXT.md).

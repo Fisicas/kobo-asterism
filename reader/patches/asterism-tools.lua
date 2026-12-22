@@ -10,15 +10,75 @@ local function action(b,fn)
         if not pcall(fn) then note("Control unavailable here. Try the original KOReader menu.") end
     end
 end
+-- Center touch layout. All coordinates are relative to the displayed
+-- orientation. Reserve one-finger swipes only. Native taps, pinches, two-finger
+-- motion, page turns and opposite-thumb shortcuts use their original handlers.
+local function origin(g)
+    if g.ges=="swipe" then return g.pos end
+    if g.ges=="pan" and not g.mousewheel_direction then return g.start_pos end
+end
+local function center(pos)
+    local w=Device.screen:getWidth()
+    return pos.x*5>=w and pos.x*5<=4*w
+end
 function P.hitSwipe(event)
     local g=event and event.handler=="onGesture" and event.args and event.args[1]
     if not g or g.direction~="south" or UI._input_gestures_disabled or Device.screen_saver_mode then return false end
-    local pos=g.ges=="swipe" and g.pos or g.ges=="pan" and g.start_pos
-    if not pos then return false end
+    local pos=origin(g)
+    if not pos or not pos.x or not pos.y or pos.y<0 then return false end
+    if P.v.quick=="center" then return pos.y*8<Device.screen:getHeight() and center(pos) end
+    -- Keep the optional right-hand profile as configured.
     local x=pos.x/Device.screen:getWidth()
-    return pos.y<=Device.screen:getHeight()*0.06 and
-        (P.v.quick=="center" and x>=0.34 and x<=0.66 or P.v.quick=="right" and x>=0.68 and x<0.94)
+    return P.v.quick=="right" and pos.y<=Device.screen:getHeight()*0.06 and x>=0.68 and x<0.94
 end
+local function readerEnabled()
+    return P.on("reader") and P.v.reader=="on"
+end
+function P.routeTouch(target,e,b,plugin,page)
+    local g=e and e.handler=="onGesture" and e.args and e.args[1]
+    if not g or (g.direction~="north" and g.direction~="south") then return false end
+    local pos=origin(g)
+    if not pos or not pos.x or not pos.y or target.closed or target.board_edit
+      or Device.screen_saver_mode or UI._input_gestures_disabled or P.panel
+      or UI:getTopmostVisibleWidget()~=target then return false end
+    local reader=not b
+    if reader and not readerEnabled() then return false end
+    if P.hitSwipe(e) then
+        if g.ges=="pan" and (g.distance or 0)<Device.screen:getHeight()*0.045 then return true end
+        return pcall(P.quick,b,plugin,page)
+    end
+    -- The main Aleph browser already owns these exact side strips. In the
+    -- reader and Unified, reuse its distance scaling and on-screen feedback.
+    if P.v.quick~="center" or not (reader or page) or center(pos) then return false end
+    if g.ges=="pan" then return true end -- commit once, on the final swipe
+    local board=package.loaded.aleph_browser
+    if not board or not board.adjustLight then return false end
+    local surface={dimen={w=Device.screen:getWidth(),h=Device.screen:getHeight()}}
+    local ok,handled=pcall(board.adjustLight,surface,g)
+    if ok and handled then
+        if reader then target:handleEvent(require("ui/event"):new("HandledAsSwipe")) end
+        return true
+    end
+    return false
+end
+local function bindMenu(ui)
+    local menu=ui.menu
+    if not menu or menu.asterism_touch or not menu.onSwipeShowMenu then return end
+    local original=menu.onSwipeShowMenu
+    -- A native center extension used to open a different menu just below
+    -- the quick panel. Decline only the swipe there, leaving vertical scroll
+    -- and the native tap target intact. No global ReaderMenu changes.
+    function menu:onSwipeShowMenu(g)
+        local pos=g and origin(g)
+        if pos and pos.y and g.direction=="south" and P.v.quick=="center"
+          and pos.y*8>=Device.screen:getHeight() and readerEnabled()
+          and UI:getTopmostVisibleWidget()==ui and not UI._input_gestures_disabled
+          and not Device.screen_saver_mode then return end
+        return original(self,g)
+    end
+    menu.asterism_touch=true
+end
+
 local labels={{"wifi","Wi-Fi"},{"nightmode","Night mode"},{"rotation","Rotate"},{"light","Brightness"},
     {"warmth","Warmth"},{"refresh","Full refresh"},{"capture","Screenshot"},{"files","Files"},
     {"home","Home"},{"library","Library"},{"sync","Transfers"},{"suspend","Sleep"}}
@@ -145,23 +205,16 @@ local function hook(target,reader,plugin)
     function target:handleEvent(e)
         if reader and P.study and P.study.gesture and P.study.enabled("study") and P.on("reader")
           and P.study.hit(self,e) then return true end
-        if not self.closed and not self.board_edit and (not reader or (P.on("reader") and P.v.reader=="on")) and P.hitSwipe(e)
-          and UI:getTopmostVisibleWidget()==self then
-            -- ReaderMenu also opens on pan, before an eventual swipe is
-            -- emitted. Reserve only the configured strip and avoid double opens.
-            local g=e.args[1]
-            if g.ges=="pan" and (g.distance or 0)<Device.screen:getHeight()*0.045 then return true end
-            local b
-            if not reader then b=self end
-            if pcall(P.quick,b,plugin) then return true end
-        end
+        local board
+        if not reader then board=self end
+        if P.routeTouch(self,e,board,plugin,nil) then return true end
         return old(self,e)
     end
     target.asterism_panel=true
 end
 function P.bindQuick(plugin)
     hook(require("aleph_browser"),false,nil)
-    if plugin.ui and plugin.ui.document then hook(plugin.ui,true,plugin) end
+    if plugin.ui and plugin.ui.document then hook(plugin.ui,true,plugin); bindMenu(plugin.ui) end
 end
 
 -- Derived images are local, disposable previews. The original cache is never written.

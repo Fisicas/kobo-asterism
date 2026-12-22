@@ -9,11 +9,16 @@ ROOT = Path(__file__).resolve().parents[2]
 BASE = "addons/page-turners/"
 FOLDER = "spotlight.koplugin/"
 SHORTCUT = "2-zzzzzzzz-page-turner.lua"
-TAG = "page-turners-v0.7"
+TAG = "v2.0.0-review.6"
 LINK = f"https://github.com/Fisicas/kobo-asterism/tree/{TAG}/{BASE}"
 FROZEN = {
     "main.lua": "af1389891183460db5b8111480a8962ebd3105a7291346dfdf397ff743a07c95",
     "_meta.lua": "938aa0c71aea0e544272270f7bf7c54179547444cb0edc7b18bb519a4960029f",
+    "spotlight_mtk.lua": "5b7483ea58eb5b140177046aa12c6b63dfffcf761c02d7624c6777130564dfca",
+}
+VERIFIED = {
+    "_meta.lua": "73efc2a380ee8f6f95a261df4bedb0e62ffd05776d36e6dae61a627147b8407a",
+    "main.lua": "2029b0b29ad8fd4fabc003844ab6718384ab09209405ff4958a4c4bc27f2ae04",
     "spotlight_mtk.lua": "5b7483ea58eb5b140177046aa12c6b63dfffcf761c02d7624c6777130564dfca",
 }
 NOTICES = ("LICENSE", "notices/NOTICE", "notices/ADDITIONAL_TERMS.md",
@@ -61,6 +66,10 @@ def main():
     for n, expected in FROZEN.items():
         if sha256(baseline[FOLDER + n]).hexdigest() != expected:
             raise RuntimeError("Hardware-tested file changed: " + n)
+    spotlight = payload("v0.10", VERIFIED)
+    for n, expected in VERIFIED.items():
+        if sha256(spotlight[FOLDER + n]).hexdigest() != expected:
+            raise RuntimeError("Verified v0.10 file changed: " + n)
     preview = payload("v0.7", ["main.lua", "_meta.lua", "turner_input.lua"])
     shortcut = {SHORTCUT: read(BASE + "patches/" + SHORTCUT)}
     out.mkdir(parents=True, exist_ok=False)
@@ -71,6 +80,15 @@ def main():
         "Test before reading. Open Tools (suitcase) > More tools > "
     )
     lines = [
+        package(out, "spotlight-v0.10", spotlight,
+                "Spotlight v0.10 for Kobo Clara Colour\n\n" + common +
+                "Bluetooth & Spotlight\n> Input test / Bluetooth status > Test buttons (10 s).\n"
+                "Actions are paused during the test. Dismiss the result before trying live controls.\n"
+                "Tap the arrows for pages. Hold for chapters or first/last page in a list.\n"
+                "Tap Top for brightness steps. Hold Top for off/full.\n"
+                "With Aleph and Asterism, hold Top + Next for downloaded books or Next + Back for Home.\n"
+                "Use stock Bluetooth and skip experimental radio controls.\n"
+                "When returning to stock after Bluetooth use, choose Exit > Reboot the device."),
         package(out, "spotlight-v0.6", baseline,
                 "Spotlight v0.6 for Kobo Clara Colour\n\n" + common +
                 "Bluetooth & Spotlight\n> Input test / Bluetooth status > Test buttons (10 s).\n"
@@ -83,8 +101,8 @@ def main():
                 "Check the numbers and tap Enable. Disable and clear mapping before uninstalling.\n"
                 "When returning to stock after Bluetooth use, choose Exit > Reboot the device."),
         package(out, "asterism-page-turner-shortcut", shortcut,
-                "Optional Asterism Preview 5 shortcut. Simulation-tested only.\n\n"
-                "Install either version of the page turner plugin first. Close KOReader.\n"
+                "Optional Asterism Preview 5 or 6 shortcut. Simulation-tested only.\n\n"
+                "Install one version of the page turner plugin first. Close KOReader.\n"
                 f"Copy only {SHORTCUT} into .adds/koreader/patches/.\n"
                 "Eject and restart KOReader. Swipe down from the top center and tap Page turner.\n"
                 "To remove the shortcut, close KOReader and remove just this patch file."),

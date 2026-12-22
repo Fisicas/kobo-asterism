@@ -627,9 +627,10 @@ function P.quick(b,plugin,page,more)
     end)
     item(nil,"Tap maps",function()
         local options={}
-        for _,name in ipairs({"01 - Two thumbs","02 - Reader taps","03 - Swipes"}) do
+        local labels={"01 - Single taps","02 - Touch and hold","03 - Two fingers","04 - Swipes"}
+        for i,name in ipairs({"02 - Reader taps","04 - Touch and hold","01 - Two thumbs","03 - Swipes"}) do
             local file=P.root.."/data/asterism-maps-r17/"..name..".png"
-            options[#options+1]={name,function()
+            options[#options+1]={labels[i],function()
                 if not fs.attributes(file,"size") then return note("Map unavailable.") end
                 UI:show(require("ui/widget/imageviewer"):new{file=file,modal=true,fullscreen=true,with_title_bar=false})
             end}
