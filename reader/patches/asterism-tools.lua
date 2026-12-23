@@ -87,6 +87,25 @@ local function controls(b)
     for _,item in ipairs(labels) do fields[#fields+1]={"show_"..item[1],item[2]} end
     P.options(b,"Quick panel controls",fields)
 end
+-- Only the panel's return from CCW to upright arms one clockwise turn.
+-- Check elapsed time on demand so there is no scheduled wakeup or auto-rotation.
+local clockwise_until
+function P.rotateQuick(ui)
+    local screen=Device.screen
+    local time=require("ui/time")
+    local mode=screen:getRotationMode()
+    local target=screen.DEVICE_ROTATED_UPRIGHT
+    if mode==screen.DEVICE_ROTATED_UPRIGHT then
+        local clockwise=clockwise_until and time.boottime_or_monotonic()<=clockwise_until
+        target=clockwise and screen.DEVICE_ROTATED_CLOCKWISE or screen.DEVICE_ROTATED_COUNTER_CLOCKWISE
+    end
+    clockwise_until=nil
+    ui:handleEvent(require("ui/event"):new("SetRotationMode",target))
+    if mode==screen.DEVICE_ROTATED_COUNTER_CLOCKWISE and screen:getRotationMode()==screen.DEVICE_ROTATED_UPRIGHT then
+        clockwise_until=time.boottime_or_monotonic()+time.s(10)
+    end
+end
+
 function P.quick(b,plugin,page)
     if Device.screen_saver_mode or UI._input_gestures_disabled then return end
     plugin=plugin or (b and b.plugin)
@@ -150,7 +169,7 @@ function P.quick(b,plugin,page)
     finishLine()
     item("wifi","Wi-Fi",event("ToggleWifi"))
     item("nightmode","Night",event("ToggleNightMode"))
-    item("rotation","Rotate",event("SwapRotation"))
+    item("rotation","Rotate",function() P.rotateQuick(ui) end)
     light("light","Light",power:frontlightIntensity(),"SetFlIntensity")
     light("warmth","Warmth",power:frontlightWarmth(),"SetFlWarmth")
     item("refresh","Refresh",event("FullRefresh"))

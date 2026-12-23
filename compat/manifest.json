@@ -1,5 +1,5 @@
 {
-  "version": "2.0.0-review.6",
+  "version": "2.0.0-review.6.dev.1",
   "device": "393",
   "firmware": "4.46.23852",
   "koreader": "v2026.07.1",
@@ -39,11 +39,11 @@
     "patches/2-zzzz-asterism-library.lua": "f63f99fa945cc4f4184f4f4d6a19377451de9435f5380d5bc279fb6aba98f41e",
     "patches/2-zzzzz-asterism-covers.lua": "61ec3d68b4dad4ff5666683ed398483c060bdcd4c83859fef3361f58ab698c18",
     "patches/2-zzzzzz-asterism-series.lua": "daa20515c4ea3de90ee265486ac94b4342dabddf09021ea2c1213527a95bef40",
-    "patches/2-zzzzzzz-asterism-cwa.lua": "36fdd05e2578e25b96344746cd1742a01326fab2456e0144a4290d34786757ec",
+    "patches/2-zzzzzzz-asterism-cwa.lua": "8970c5d188499a03d17e5ba7277c31aa2bee4a1e516eb9e4a9dcfc8228b1eecd",
     "patches/asterism-exchange.lua": "09018b442df6f0d49132c21350f638f55de85af07f3ff9ea337a12e3ebb2ce1d",
     "patches/asterism-fields.lua": "8e556a099780000ffbad449a2a96e2aa020b4feb9ba6352a773851d8dba34ee7",
     "patches/asterism-figures.lua": "733f94241baaa97d29fe916356b01b865042f29e8789c197d43769852d99276b",
-    "patches/asterism-layouts.lua": "cb2c49593f99f1d807ce81a498af4049dead7c8b74fdf5433ab24f39ce1bef14",
+    "patches/asterism-layouts.lua": "0646eea237ceb96e09f3c8f0caf9ab378176573bc58e41474a06adf880d11770",
     "patches/asterism-media.lua": "b194c8dbb167b126e8b890296e822a7c283bfc74754317fe932da0af148f84eb",
     "patches/asterism-notes.lua": "f614d4cf5c42760a3fead633a6831db6f79a6f4b9999cbd8f90c08d678f95630",
     "patches/asterism-organize.lua": "d1fb71bdc21d2146250d30026c7a7fb8f9f77f487b827e29266f2ed88ebb413b",
@@ -51,7 +51,7 @@
     "patches/asterism-sky.lua": "d9cb670945744316f6e7f751b40323f1dcfb060acc1444abbe5e4780b15221cd",
     "patches/asterism-study.lua": "d0813b6709cdc30c780879bbe5b43a730f130e20c164741f48176cb7dc32ea47",
     "patches/asterism-suite.lua": "837132db2ef5fbd533e81c962a54aca248a77e22d6059dc93cdf1dd56292d7e9",
-    "patches/asterism-tools.lua": "7f2023a53b62991b7453cad02f42a032bbbf5bee6a79b7e17d256ebdcc99db12",
+    "patches/asterism-tools.lua": "25d8853f69b09f0af8dbc70c11abc21f17fc03f9c997b8a414481808f447fc18",
     "patches/asterism-weather.lua": "d48ac81e81acbbfd040fa98549c6706e9ba8ae1ec0567972cad6f3b01befe557"
   }
 }

@@ -1,5 +1,10 @@
 # Change record
 
+## Unreleased
+
+- The swipe-down **Rotate** button turns counterclockwise first. Return to portrait and tap it again within 10 seconds for clockwise landscape. The button checks elapsed time on demand.
+- From landscape Home, **Copy portrait Insights** fills an empty custom Insights page after confirmation. It checks that all widgets fit and preserves existing landscape widgets.
+
 ## 2.0.0-review.6 and Spotlight v0.10 · 2026-12-22
 
 Fisicas separated the Center pull-down gesture from side lighting controls in books and Unified library, and added four portrait guides. The optional Logitech Spotlight plugin adds brightness steps, chapter and list jumps, paired buttons and temporary HID++ reporting. The paired Aleph revision, earlier remote plugins, cover loader and cache builder source stay unchanged.

@@ -170,6 +170,8 @@ L["aleph_local"]={}
 L["aleph_file"]={}
 L["ffi/sha2"]={}
 dofile(build.."/2-zzz-asterism-files.lua")
+dofile(build.."/asterism-tools.lua")
+local basicQuick=P.quick
 dofile(patch17)
 local previous=ui.close
 function ui:close(w)
@@ -222,6 +224,60 @@ local function checkCapture(before,target)
     assert(top()==target)
 end
 ui:show(browser)
+do
+    local fullQuick,oldHandler,oldSchedule=P.quick,reader.handleEvent,ui.scheduleIn
+    assert(fullQuick~=basicQuick)
+    local clock,events,scheduled=0,0,0
+    time.s=function(s) return s*1000000 end
+    time.boottime_or_monotonic=function() return clock end
+    Screen.DEVICE_ROTATED_UPRIGHT=0
+    function Screen:getRotationMode() return self.mode end
+    function ui:scheduleIn() scheduled=scheduled+1 end
+    function reader:handleEvent(e)
+        events=events+1
+        if e.handler=="onSetRotationMode" then Screen.mode=e.args[1] end
+    end
+    local function rotate(board,delay,expected)
+        clock=clock+time.s(delay)
+        local before,mode=events,Screen.mode
+        P.quick(board,plugin)
+        press("Rotate")
+        assert(not P.panel and events==before)
+        drain()
+        assert(events==before+1 and Screen.mode==expected and scheduled==0,
+            "Rotate from "..mode.." expected "..expected..", got "..Screen.mode)
+    end
+    for _,quick in ipairs{basicQuick,fullQuick} do
+        P.quick=quick
+        for _,target in ipairs{browser,reader} do
+            local board=target==browser and browser or nil
+            if not board then ui:show(reader) end
+            Screen.mode=0
+            rotate(board,0,3)
+            rotate(board,3600,0)
+            -- An unrelated action runs immediately while the window is open.
+            local before=events
+            P.quick(board,plugin)
+            press("Night")
+            drain()
+            assert(events==before+1 and top()==target and Screen.mode==0)
+            rotate(board,10,1)
+            rotate(board,1,0)
+            rotate(board,1,3)
+            rotate(board,1,0)
+            rotate(board,10.001,3)
+            rotate(board,1,0)
+            rotate(board,0.5,1)
+            rotate(board,0.5,0)
+            Screen.mode=2
+            rotate(board,1,0)
+            if not board then ui:close(reader) end
+        end
+    end
+    P.quick,reader.handleEvent,ui.scheduleIn=fullQuick,oldHandler,oldSchedule
+    Screen.mode,closing=nil,0
+    print("PASS Rotate on both panels, Home and reader, CCW first, 10 s boundary, reset, no scheduled timer")
+end
 local function edge(direction,x)
  if direction=="south" and (not x or x>350) then P.quick(top()==browser and browser or nil,plugin)
  else send{ges="swipe",direction=direction,pos={x=x or 535,y=15}} end

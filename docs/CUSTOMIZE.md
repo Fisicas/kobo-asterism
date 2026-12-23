@@ -19,6 +19,16 @@ Open **Asterism → Layouts and modules** from the top panel. Current uses your 
 
 Preview before applying. **Restore my original interface** clears overrides. Disable individual modules if a reader gesture or menu conflicts with another patch.
 
+## Keep Insights in landscape
+
+Aleph saves separate Home layouts for portrait and landscape. It skips empty pages when you swipe. If Insights appears only in portrait, check the dots at the bottom of Home after you rotate.
+
+1. Save a custom Home layout in each orientation. In portrait, arrange your Insights widgets. Use **Current** with widget filters off.
+2. From Home, [rotate to landscape](CONTROLS.md#rotate-from-the-swipe-down-panel). Swipe down and choose **Asterism → Layouts and modules → Copy portrait Insights → Copy once**.
+3. Swipe left from the first page to reach Insights in the default page order. Rotate back to portrait and check that the page stays selected.
+
+This one-time copy requires an empty landscape Insights page, the same column count in both orientations and room for every widget. If the widgets do not fit, reduce the interface size or arrange the page manually. The copy uses Aleph's saved layout. Later edits are independent. To undo the copy, remove the copied widgets in landscape using **Customize Home**. Removing Asterism leaves the saved layout in place.
+
 ## Set up your sky
 
 With the optional pack installed, use Aleph’s **Customize Home → Add wallpaper** to select a PNG. For sleep choose KOReader’s random-image folder option and the directory `/mnt/onboard/.adds/koreader/roman-daily`. Enable astronomy and the matching sleep screen. Choose a fixed photo to compare both views, then switch to daily. The date advances at the next active redraw after your chosen hour. An unchanged sleeping screen is expected.

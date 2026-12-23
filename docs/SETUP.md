@@ -1,6 +1,6 @@
 # Install and recover
 
-This is Asterism 2.0.0 Preview 6. Test with a spare setup first. Do not point this installer at an earlier private prototype. It deliberately refuses unmanaged files, including matching copies. Keep a known working backup and disconnect safely after all USB writes finish.
+The source tree includes changes since Asterism 2.0.0 Preview 6. Keep the exact package or source revision you install for future updates. Test with a spare setup first. Do not point this installer at an earlier private prototype. It deliberately refuses unmanaged files, including matching copies. Keep a known working backup and disconnect safely after all USB writes finish.
 
 | Dependency | Reviewed combination |
 | --- | --- |
@@ -29,7 +29,7 @@ For the optional separate Roman pack, extract the six original PNGs and their cr
 
 ## Update, undo or remove
 
-Upgrading from Preview 5 changes three reader patches, replaces three diagrams, adds a hold diagram and updates one receipt. Keep the same Aleph build. The [optional Spotlight plugin and panel shortcut](../addons/page-turners/#install) have separate installation and removal steps.
+Upgrading from Preview 6 changes three reader patches and the receipt. From Preview 5, expect four changed reader patches, three replaced diagrams, a new hold diagram and an updated receipt. Keep the same Aleph build. The [optional Spotlight plugin and panel shortcut](../addons/page-turners/#install) have separate installation and removal steps.
 
 - On the first enabled startup after updating, the [clean page defaults](CUSTOMIZE.md#reading-page) apply once. Settings and downloaded cover files remain after removal or downgrade.
 - Keep the entire previous reader package. Preview an update from the new package with `install K:\ --previous "C:\Path\To\Previous"`. Inspect the list before adding `--apply`. Only select trusted packages. Downgrade by reversing the two packages if both support the active dependency set.

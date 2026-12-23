@@ -8,6 +8,8 @@
 
 Start with the reader ZIP and the [paired Aleph plugin](https://github.com/Fisicas/aleph.koplugin/tree/ccf078b6476762a6cbc07a8815b6a11c080a52ef) from the release. The Windows cache builder and the Roman image pack are optional.
 
+**New in the source tree since Preview 6.** The swipe-down panel [rotates counterclockwise first](docs/CONTROLS.md#rotate-from-the-swipe-down-panel). If your second Home page disappears in landscape, you can [copy your portrait Insights widgets](docs/CUSTOMIZE.md#keep-insights-in-landscape) to the empty page.
+
 [Check compatibility](docs/SETUP.md) · [Prepare covers](tools/cache-builder/README.md) · [Customize](docs/CUSTOMIZE.md) · [Build and test](CONTRIBUTING.md)
 
 **[Touch maps](docs/CONTROLS.md)** · [Single taps](docs/CONTROLS.md#single-taps) · [Touch and hold](docs/CONTROLS.md#touch-and-hold) · [Two fingers](docs/CONTROLS.md#two-fingers) · [Swipes](docs/CONTROLS.md#one-finger-swipes)

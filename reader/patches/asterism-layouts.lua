@@ -1,4 +1,4 @@
--- Asterism 1.4.0, local build 06. Presentation only. No Aleph settings writes.
+-- Layout presets are transient. Only a confirmed Insights copy saves an Aleph page.
 local P=assert(package.loaded.asterism)
 local M={}
 local fields={
@@ -154,6 +154,47 @@ local function modules(b)
     end
     P.menu(b,"Modules · tap to preview",rows)
 end
+-- Aleph keeps separate custom pages per orientation. Copy once, never on redraw.
+local function copyInsights(b)
+    if b.closed or b.mode~="home" or b.board_edit or not b:boardLandscape() then
+        return P.note("Open Home in landscape and finish editing first.")
+    end
+    if override() or filtered() then
+        return P.note("Choose Current and turn off widget filters first.")
+    end
+    local store=require("aleph_board_store")
+    local layout=require("aleph_board_layout")
+    local metrics=require("aleph_board_metrics")
+    local g=b:boardGeometry()
+    if g.cols~=layout.columnsFor(metrics.get().LH) then
+        return P.note("Portrait and landscape use different column counts. Customize Insights in landscape.")
+    end
+    local saved=b.settings[store.SETTING_KEY]
+    local custom=store.read(b.settings).custom
+    local function insights(landscape)
+        local board=custom[store.layoutKey(g.cols,landscape)]
+        for index,page in ipairs(board and board.pages or {}) do
+            if page.id=="insights" then return page.items,index end
+        end
+    end
+    local items,source=insights(false)
+    local target,index=insights(true)
+    if type(items)~="table" or #items==0 or type(target)~="table" then
+        return P.note("Save a custom Home in both orientations and add widgets to portrait Insights first.")
+    end
+    if next(target) then return P.note("Landscape Insights already has widgets. Nothing changed.") end
+    -- Use the same minimum sizes as the renderer, including older one-row shelves.
+    local portrait=store.pages(b.settings,g.cols,b:boardHasLight(),false)
+    if not portrait[source] or #layout.fitPage(g,portrait[source].base,{}).dropped>0 then
+        return P.note("The widgets won't all fit. Try a smaller interface size.")
+    end
+    local updated=store.copy(saved)
+    updated.custom[store.layoutKey(g.cols,true)].pages[index].items=store.copy(items)
+    b:persistSetting(store.SETTING_KEY,updated)
+    b:updateItems()
+    P.note("Copied Insights. You can edit each orientation separately.")
+end
+
 function M.open(b)
     local rows={}
     for _,id in ipairs{"current","minimal","library","study"} do
@@ -164,6 +205,13 @@ function M.open(b)
         end}
     end
     rows[#rows+1]={"Module switches",function() modules(b) end}
+    if b and not b.closed and b.mode=="home" and b:boardLandscape() then
+        rows[#rows+1]={"Copy portrait Insights",function()
+            P.menu(b,"Copy widgets to empty landscape Insights?",{
+                {"Copy once",function() copyInsights(b) end},
+                {"Cancel",function() end}})
+        end}
+    end
     rows[#rows+1]={"Restore my original interface",function()preview(b,default())end}
     if prior then rows[#rows+1]={"Undo last change",function()preview(b,prior)end} end
     rows[#rows+1]={"Preview import",function()preview(b,parse(read(export)))end}

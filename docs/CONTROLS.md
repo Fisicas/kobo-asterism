@@ -6,6 +6,14 @@ Open **More → Tap maps** in the Asterism panel for these same four guides offl
 
 The examples use **Center**, reader controls **On**, and **Wide** screenshots. Asterism supplies the panel, edge routing and paired-touch shortcuts. KOReader and Aleph supply the reading gestures. Your existing gesture settings stay in place. Links, selections, dialogs, rotation and right-to-left reading can change what happens.
 
+## Rotate from the swipe-down panel
+
+From upright portrait, tap **Rotate** for 90° counterclockwise. Reopen the panel and tap **Rotate** to return to upright portrait, even after a long reading session.
+
+For 90° clockwise, tap **Rotate** again within 10 seconds of returning from counterclockwise landscape. After 10 seconds, the next tap goes counterclockwise again. Returning from clockwise landscape resets the sequence immediately. The screen stays put until you tap.
+
+This sequence applies only to the swipe-down button. Aleph's widget and two-finger rotation shortcut keep their own behavior. [Keep Insights in landscape](CUSTOMIZE.md#keep-insights-in-landscape).
+
 ## Single taps
 
 **Touch once and lift promptly.** In the default reader timing, lift before the half-second hold begins. For example, tap near the top center for KOReader's menu. Pull down from the same spot for Asterism.
